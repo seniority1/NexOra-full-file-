@@ -1,0 +1,158 @@
+:root {
+    --bg-dark: #0a0b10;
+    --card-bg: #161b22;
+    --neon-green: #00ff88;
+    --neon-red: #ff4444;
+    --text-main: #ffffff;
+    --text-dim: #8b949e;
+}
+
+body {
+    margin: 0;
+    font-family: 'Segoe UI', sans-serif;
+    background-color: var(--bg-dark);
+    color: var(--text-main);
+    overflow-x: hidden; /* Prevents the whole page from shaking */
+}
+
+.dashboard-container { display: flex; min-height: 100vh; }
+
+/* Sidebar */
+.sidebar {
+    width: 250px;
+    background: var(--card-bg);
+    padding: 20px;
+    border-right: 1px solid #30363d;
+    transition: 0.3s ease;
+}
+
+.logo { font-size: 24px; font-weight: bold; color: var(--neon-green); margin-bottom: 40px; }
+.logo span { color: white; font-size: 14px; }
+
+.nav-links { list-style: none; padding: 0; }
+.nav-links li { margin-bottom: 15px; }
+.nav-links a { 
+    color: var(--text-dim); 
+    text-decoration: none; 
+    display: flex; 
+    align-items: center; 
+    gap: 10px;
+    padding: 12px;
+    border-radius: 8px;
+    transition: 0.3s;
+}
+
+.nav-links li.active a, .nav-links a:hover {
+    background: rgba(0, 255, 136, 0.1);
+    color: var(--neon-green);
+}
+
+/* Content Area */
+.content { 
+    flex: 1; 
+    padding: 20px; 
+    width: 100%;
+    box-sizing: border-box;
+}
+
+header { display: flex; justify-content: space-between; align-items: center; margin-bottom: 30px; }
+
+.stats-row { 
+    display: flex; 
+    gap: 15px; 
+    margin-bottom: 30px; 
+    flex-wrap: wrap; 
+}
+
+.stat-card { 
+    background: var(--card-bg); 
+    padding: 15px; 
+    border-radius: 12px; 
+    flex: 1; 
+    min-width: 140px; 
+    border-left: 4px solid var(--text-dim);
+}
+.stat-card.online { border-left-color: var(--neon-green); }
+.stat-card h2 { margin: 5px 0 0 0; font-size: 28px; }
+
+/* --- THE MOBILE TABLE FIX --- */
+.table-container { 
+    background: var(--card-bg); 
+    border-radius: 12px; 
+    border: 1px solid #30363d;
+    overflow-x: auto; 
+    -webkit-overflow-scrolling: touch; 
+}
+
+table { 
+    width: 100%; 
+    border-collapse: collapse; 
+    text-align: left; 
+    min-width: 700px; 
+}
+
+th, td { 
+    padding: 12px 15px; 
+    border-bottom: 1px solid #30363d; 
+    white-space: nowrap; 
+}
+
+th { color: var(--text-dim); font-weight: 500; text-transform: uppercase; font-size: 11px; }
+
+.status-pill {
+    padding: 4px 10px;
+    border-radius: 20px;
+    font-size: 10px;
+    font-weight: bold;
+}
+.status-pill.online { background: rgba(0, 255, 136, 0.1); color: var(--neon-green); }
+.status-pill.offline, .status-pill.initializing { background: rgba(255, 68, 68, 0.1); color: var(--neon-red); }
+
+.menu-btn { display: none; background: none; border: none; color: white; font-size: 24px; cursor: pointer; }
+
+/* --- TECH MODAL STYLING --- */
+.modal {
+    display: none;
+    position: fixed;
+    z-index: 10000;
+    left: 0; top: 0; width: 100%; height: 100%;
+    background-color: rgba(0,0,0,0.85);
+    backdrop-filter: blur(6px);
+}
+.modal-content {
+    background: var(--card-bg);
+    margin: 15% auto;
+    padding: 25px;
+    border: 1px solid var(--neon-green);
+    border-radius: 16px;
+    width: 90%;
+    max-width: 420px;
+    box-shadow: 0 0 30px rgba(0, 255, 136, 0.2);
+}
+.modal-header { display: flex; justify-content: space-between; align-items: center; border-bottom: 1px solid #30363d; padding-bottom: 15px; margin-bottom: 15px; }
+.modal-header h3 { margin: 0; font-size: 18px; color: var(--neon-green); }
+.close-modal { font-size: 28px; cursor: pointer; color: var(--text-dim); transition: 0.3s; }
+.close-modal:hover { color: white; }
+
+.tech-stat { display: flex; justify-content: space-between; padding: 12px 0; border-bottom: 1px solid rgba(255,255,255,0.05); }
+.tech-stat span:first-child { color: var(--text-dim); font-size: 14px; }
+.tech-stat span:last-child { color: var(--text-main); font-family: 'Courier New', monospace; font-weight: bold; }
+
+/* --- RESPONSIVE ADJUSTMENTS --- */
+@media (max-width: 768px) {
+    .sidebar { 
+        display: none; 
+        position: fixed;
+        top: 0;
+        left: 0;
+        height: 100vh;
+        z-index: 9999;
+        width: 260px;
+        box-shadow: 10px 0 30px rgba(0,0,0,0.7);
+    }
+    .sidebar.open { display: block !important; }
+    .menu-btn { display: block; }
+    .content { padding: 15px; }
+    header h1 { font-size: 20px; }
+    .modal-content { margin: 30% auto; }
+}

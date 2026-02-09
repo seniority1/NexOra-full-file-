@@ -1,0 +1,40 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>NexOra Admin Login</title>
+  <link rel="stylesheet" href="admin-login.css" />
+</head>
+<body>
+
+  <div class="login-container">
+    <h2>NexOra Admin Panel</h2>
+    <p class="subtitle">Secure Access Only</p>
+
+    <div class="form-group">
+      <label>Email</label>
+      <input type="email" id="email" placeholder="Enter admin email" />
+    </div>
+
+    <div class="form-group">
+      <label>Password</label>
+      <input type="password" id="password" placeholder="Enter password" />
+    </div>
+
+    <div class="form-group">
+     
+      <input type="hidden" id="fingerprint" readonly />
+    </div>
+
+    <button id="loginBtn" class="login-button">
+  <span class="btn-text">Login</span>
+  <span class="btn-spinner"></span>
+</button>
+
+    <p id="error" class="error"></p>
+  </div>
+
+  <script src="admin-login.js"></script>
+</body>
+</html>

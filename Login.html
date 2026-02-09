@@ -1,0 +1,80 @@
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+
+  <title>NexOra - Login</title>
+  <meta name="description" content="Access your NexOra account to manage coins, deploy resources, and track your dashboard.">
+  <meta name="keywords" content="NexOra, login, sign in, dashboard, coins, deploy">
+
+  <link rel="icon" type="image/png" href="asset/fav.png">
+  <link rel="apple-touch-icon" href="asset/logo.jpg">
+  <link rel="shortcut icon" href="asset/logo.jpg">
+
+  <meta name="theme-color" content="#00E5FF">
+
+  <meta property="og:title" content="NexOra - Login">
+  <meta property="og:description" content="Access your NexOra account to manage coins, deploy resources, and track your dashboard.">
+  <meta property="og:image" content="asset/logo.jpg">
+  <meta property="og:url" content="https://nexora.org.ng/login">
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="NexOra">
+
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="NexOra - Login">
+  <meta name="twitter:description" content="Access your NexOra account to manage coins, deploy resources, and track your dashboard.">
+  <meta name="twitter:image" content="asset/logo.jpg">
+
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600;700;800&display=swap" rel="stylesheet">
+
+  <link rel="stylesheet" href="login.css" />
+</head>
+
+<body>
+  <div class="form-container">
+    <div class="form-card">
+      <div class="form-header">
+        <div class="logo-container" style="justify-content: center; margin-bottom: 15px;">
+            <img src="asset/logo.jpg" alt="NexOra Logo" class="nav-logo" style="height: 50px; width: auto;">
+            <h1 class="logo-text" style="font-size: 2rem; margin: 0;">
+                <span class="nex-part">Nex</span><span class="ora-part" style="color: #00E5FF;">Ora</span>
+            </h1>
+        </div>
+        <p style="color: #888; font-size: 0.9rem; margin-top: -5px; letter-spacing: 0.5px;">Deploy smarter, faster, and safer.</p>
+      </div>
+
+      <h2>Welcome Back</h2>
+
+      <form id="loginForm">
+        <label for="email">Email:</label>
+        <input type="email" id="email" placeholder="Enter your email" required />
+
+        <label for="password">Password:</label>
+        <div class="password-wrapper">
+          <input type="password" id="password" placeholder="Enter your password" required />
+          <span id="togglePassword" class="toggle-btn">Show</span>
+        </div>
+
+        <button type="submit" id="loginBtn">Login</button>
+
+        <!-- Spinner -->
+        <div class="spinner" id="spinner"></div>
+
+        <!-- Animated feedback -->
+        <div class="feedback" id="feedback">
+          <div class="checkmark" id="checkmark"></div>
+          <div class="error-x" id="errorX"></div>
+        </div>
+      </form>
+
+      <div id="messageBox" class="message"></div>
+
+      <p><a href="verify.html">Haven’t verified? Verify your account</a></p>
+      <p><a href="forgot-password.html">Forgot password?</a></p>
+      <p><a href="register.html">Create an account</a></p>
+    </div>
+  </div>
+
+  <script src="login.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/fingerprintjs2@2.1.0/fingerprintjs2.min.js"></script>
+</body>
+</html>

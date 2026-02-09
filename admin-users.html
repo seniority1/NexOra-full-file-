@@ -1,0 +1,94 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>NexOra | User Management</title>
+    <link rel="stylesheet" href="admin-users.css"> 
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+    <style>
+        /* Sidebar Close Button Styling for consistency */
+        .close-sidebar {
+            display: none;
+            background: none;
+            border: none;
+            color: var(--neon-red);
+            font-size: 24px;
+            position: absolute;
+            top: 20px;
+            right: 20px;
+            cursor: pointer;
+            z-index: 1001;
+        }
+
+        @media (max-width: 768px) {
+            .close-sidebar {
+                display: block;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="dashboard-container">
+        <nav class="sidebar" id="sidebar">
+            <button id="closeSidebar" class="close-sidebar">
+                <i class="fas fa-times"></i>
+            </button>
+
+            <div class="logo">NexOra <span>Admin</span></div>
+            <ul class="nav-links">
+                <li><a href="admin-dashboard.html"><i class="fas fa-chart-line"></i> Dashboard</a></li>
+                <li><a href="admin-bots.html"><i class="fas fa-robot"></i> Manage Bots</a></li>
+                <li class="active"><a href="admin-users.html"><i class="fas fa-users"></i> Users</a></li>
+                <li><a href="addcoins.html"><i class="fas fa-coins"></i> Add Coins</a></li>
+                <li><a href="admin-gifted.html"><i class="fas fa-gift"></i> Gift Logs</a></li>
+                <li><a href="admin-ban-unban.html"><i class="fas fa-user-slash"></i> Ban / Unban</a></li>
+                <li><a href="device.html"><i class="fas fa-mobile-alt"></i> Devices</a></li>
+                <li><a href="admin-broadcast.html"><i class="fas fa-broadcast-tower"></i> Broadcast</a></li>
+                <li><a href="admin-security.html"><i class="fas fa-shield-alt"></i> Security Logs</a></li>
+                <li><a href="admin-messages.html"><i class="fas fa-envelope"></i> Messages</a></li>
+                <li><a href="#" class="logout" id="logoutBtn"><i class="fas fa-sign-out-alt"></i> Logout</a></li>
+            </ul>
+        </nav>
+
+        <main class="content">
+            <header>
+                <button id="menuBtn" class="menu-btn"><i class="fas fa-bars"></i></button>
+                <h1>User Management</h1>
+                <div class="search-box">
+                    <input type="text" id="userSearch" placeholder="Search by name or email...">
+                </div>
+            </header>
+
+            <div class="stats-row">
+                <div class="stat-card">
+                    <p>Registered Users</p>
+                    <h2 id="totalUsers">0</h2>
+                </div>
+            </div>
+
+            <div class="table-container">
+                <table>
+                    <thead>
+                        <tr>
+                            <th>User Details</th>
+                            <th>Coins</th>
+                            <th>Joined Date</th>
+                            <th>Last Active</th> <th>Action</th>
+                        </tr>
+                    </thead>
+                    <tbody id="userTableBody">
+                        <tr>
+                            <td colspan="5" style="text-align: center; padding: 50px;">
+                                <i class="fas fa-spinner fa-spin" style="color: var(--neon-green);"></i> Loading Users...
+                            </td>
+                        </tr>
+                    </tbody>
+                </table>
+            </div>
+            
+        </main>
+    </div>
+    <script src="admin-users.js"></script>
+</body>
+</html>

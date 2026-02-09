@@ -1,0 +1,42 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>NexOra | Profile</title>
+  <meta name="theme-color" content="#00E5FF">
+  <link rel="stylesheet" href="profile.css" />
+</head>
+<body>
+  <div class="page-wrapper">
+    <div class="profile-container">
+      <header>
+        <h2>👤 My Profile</h2>
+        <button id="logoutBtn" class="logout-btn">Logout</button>
+      </header>
+
+      <div class="profile-card">
+        <div class="user-info">
+          <div class="avatar">
+            <img src="https://ui-avatars.com/api/?name=NexOra&background=00ff88&color=fff" alt="User Avatar" />
+          </div>
+          <h3 id="userName">Loading...</h3>
+          <p id="userEmail">Loading...</p>
+          <p class="coins">💰 Coins: <span id="userCoins">0</span></p>
+        </div>
+      </div>
+
+      <div class="danger-zone">
+        <h4>⚠️ Danger Zone</h4>
+        <button id="deleteBtn" class="delete-btn">Delete Account</button>
+      </div>
+
+      <footer>
+        <a href="dashboard.html" class="back-btn">← Back to Dashboard</a>
+      </footer>
+    </div>
+  </div>
+
+  <script src="profile.js"></script>
+</body>
+</html>

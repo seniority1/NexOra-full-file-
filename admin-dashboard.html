@@ -1,0 +1,154 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>NexOra | God Mode</title>
+    <link rel="stylesheet" href="admin-users.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+    <style>
+        /* Specific Fix for the Close Button Visibility */
+        .close-sidebar {
+            display: none;
+            background: none;
+            border: none;
+            color: var(--neon-red);
+            font-size: 24px;
+            position: absolute;
+            top: 20px;
+            right: 20px;
+            cursor: pointer;
+            z-index: 1001;
+        }
+
+        @media (max-width: 768px) {
+            .close-sidebar {
+                display: block;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="dashboard-container">
+        <nav class="sidebar" id="sidebar">
+            <button id="closeSidebar" class="close-sidebar">
+                <i class="fas fa-times"></i>
+            </button>
+
+            <div class="logo">NexOra <span>Admin</span></div>
+            <ul class="nav-links">
+                <li class="active"><a href="admin-dashboard.html"><i class="fas fa-chart-line"></i> Dashboard</a></li>
+                <li><a href="admin-bots.html"><i class="fas fa-robot"></i> Manage Bots</a></li>
+                <li><a href="admin-users.html"><i class="fas fa-users"></i> Users</a></li>
+                <li><a href="addcoins.html"><i class="fas fa-coins"></i> Add Coins</a></li>
+                <li><a href="admin-gifted.html"><i class="fas fa-gift"></i> Gift Logs</a></li>
+                <li><a href="admin-ban-unban.html"><i class="fas fa-user-slash"></i> Ban / Unban</a></li>
+                <li><a href="devices.html"><i class="fas fa-mobile-alt"></i> Devices</a></li>
+                <li><a href="admin-broadcast.html"><i class="fas fa-broadcast-tower"></i> Broadcast</a></li>
+                <li><a href="admin-security.html"><i class="fas fa-shield-alt"></i> Security Logs</a></li>
+                <li><a href="admin-messages.html"><i class="fas fa-envelope"></i> Messages</a></li>
+                <li><a href="adminNotifications.html"><i class="fas fa-bell"></i> Notifications</a></li>
+                <li><a href="#" class="logout" id="logoutBtn"><i class="fas fa-sign-out-alt"></i> Logout</a></li>
+            </ul>
+        </nav>
+
+        <main class="content">
+            <header>
+                <button id="menuBtn" class="menu-btn"><i class="fas fa-bars"></i></button>
+                <h1>Welcome Back, King</h1>
+                <div style="color: var(--text-dim); font-size: 14px;">
+                    <i class="fas fa-shield-check"></i> Session: Secure • IP & Device Locked
+                </div>
+            </header>
+
+            <div class="stats-row" style="gap: 20px; flex-wrap: wrap;">
+                <div class="stat-card">
+                    <p>Total Registered Users</p>
+                    <h2 id="totalUsers">0</h2>
+                </div>
+                <div class="stat-card">
+                    <p>Total Coins Distributed</p>
+                    <h2 id="totalCoins">0</h2>
+                </div>
+                <div class="stat-card">
+                    <p>Engine Status</p>
+                    <h2 style="color: var(--neon-green);">ONLINE</h2>
+                </div>
+            </div>
+
+            <h3 style="margin: 40px 0 20px 0;">Quick Control Panel</h3>
+            <div class="table-container" style="padding: 30px; display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 15px;">
+                <a href="admin-broadcast.html" style="text-decoration: none;">
+                    <button class="stat-card" style="width: 100%; cursor: pointer; border-left: 2px solid var(--neon-green); text-align: center; padding: 15px;">
+                        <i class="fas fa-bullhorn" style="font-size: 24px; color: var(--neon-green);"></i>
+                        <p style="margin-top: 10px; color: white;">Send Broadcast</p>
+                    </button>
+                </a>
+                <a href="admin-ban-unban.html" style="text-decoration: none;">
+                    <button class="stat-card" style="width: 100%; cursor: pointer; border-left: 2px solid var(--neon-red); text-align: center; padding: 15px;">
+                        <i class="fas fa-user-lock" style="font-size: 24px; color: var(--neon-red);"></i>
+                        <p style="margin-top: 10px; color: white;">Ban User</p>
+                    </button>
+                </a>
+                <a href="admin-security.html" style="text-decoration: none;">
+                    <button class="stat-card" style="width: 100%; cursor: pointer; border-left: 2px solid white; text-align: center; padding: 15px;">
+                        <i class="fas fa-history" style="font-size: 24px; color: white;"></i>
+                        <p style="margin-top: 10px; color: white;">Review Logs</p>
+                    </button>
+                </a>
+            </div>
+        </main>
+    </div>
+
+    <script>
+        const token = localStorage.getItem("adminToken");
+        if (!token) { window.location.href = "admin-login.html"; }
+
+        // Sidebar Toggle Controls
+        const menuBtn = document.getElementById("menuBtn");
+        const closeSidebar = document.getElementById("closeSidebar");
+        const sidebar = document.getElementById("sidebar");
+
+        menuBtn.onclick = (e) => {
+            e.stopPropagation();
+            sidebar.classList.add("open");
+        };
+
+        closeSidebar.onclick = () => {
+            sidebar.classList.remove("open");
+        };
+
+        // Close when clicking outside the sidebar
+        document.addEventListener("click", (e) => {
+            if (sidebar.classList.contains("open") && !sidebar.contains(e.target) && e.target !== menuBtn) {
+                sidebar.classList.remove("open");
+            }
+        });
+
+        // Logout
+        document.getElementById("logoutBtn").onclick = (e) => {
+            e.preventDefault();
+            localStorage.clear();
+            location.href = "admin-login.html";
+        };
+
+        // Load real data from your backend
+        fetch("https://nexora-backend-qhhc.onrender.com/api/admin/users", {
+            headers: { "Authorization": `Bearer ${token}` }
+        })
+        .then(r => r.json())
+        .then(data => {
+            if (!data.success) throw new Error();
+            const users = data.users;
+            const totalCoins = users.reduce((s,u) => s + (u.coins||0), 0);
+
+            document.getElementById("totalUsers").textContent = users.length.toLocaleString();
+            document.getElementById("totalCoins").textContent = totalCoins.toLocaleString();
+        })
+        .catch(() => {
+            localStorage.clear();
+            location.href = "admin-login.html";
+        });
+    </script>
+</body>
+</html>

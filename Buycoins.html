@@ -1,0 +1,97 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Buy NexCoins - NexOra</title>
+  <!-- Mobile Theme Color -->
+  <meta name="theme-color" content="#00E5FF">
+
+  <link rel="stylesheet" href="buycoins.css" />
+</head>
+<body>
+  <header class="topbar">
+  <div class="logo-container">
+      <img src="asset/logo.jpg" alt="NexOra Logo" class="nav-logo">
+      <h1 class="logo-text">
+          <span class="nex-part">Nex</span><span class="ora-part">Ora</span>
+          <span style="font-size: 0.9rem; margin-left: 8px; font-weight: 400; color: var(--primary);"></span>
+      </h1>
+  </div>
+
+  <button class="back-btn" onclick="window.location.href='dashboard.html'">← Back</button>
+</header>
+
+  <section class="intro">
+    <p>Purchase NexCoins securely using <span class="glow">Flutterwave 🌍</span></p>
+  </section>
+
+  <!-- === Coins Grid === -->
+  <section class="coins-grid">
+
+    <!-- Basic -->
+    <div class="coin-card basic">
+      <h3>Basic</h3>
+      <p class="price">₦500</p>
+      <p class="coins">500 NexCoins</p>
+      <p class="duration">🕒 Valid for 1 Week</p>
+      <button class="buy-btn" 
+        data-amount="500" 
+        data-coins="500" 
+        onclick="buyCoins(500,500)">
+        Buy Now
+      </button>
+    </div>
+
+    <!-- Silver -->
+    <div class="coin-card silver">
+      <h3>Silver</h3>
+      <p class="price">₦1000</p>
+      <p class="coins">1000 NexCoins</p>
+      <p class="duration">🕒 Valid for 2 Weeks</p>
+      <button class="buy-btn" 
+        data-amount="1000" 
+        data-coins="1000"
+        onclick="buyCoins(1000,1000)">
+        Buy Now
+      </button>
+    </div>
+
+    <!-- Gold -->
+    <div class="coin-card gold">
+      <h3>Gold</h3>
+      <p class="price">₦1500</p>
+      <p class="coins">1500 NexCoins</p>
+      <p class="duration">🕒 Valid for 3 Weeks</p>
+      <button class="buy-btn"
+        data-amount="1500"
+        data-coins="1500"
+        onclick="buyCoins(1500,1500)">
+        Buy Now
+      </button>
+    </div>
+
+    <!-- Diamond -->
+    <div class="coin-card diamond">
+      <h3>Diamond</h3>
+      <p class="price">₦2000</p>
+      <p class="coins">2500 NexCoins</p>
+      <p class="duration">🕒 Valid for 5 Weeks</p>
+      <button class="buy-btn"
+        data-amount="2000"
+        data-coins="2500"
+        onclick="buyCoins(2000,2500)">
+        Buy Now
+      </button>
+    </div>
+
+  </section>
+
+  <footer>
+    <p>🔒 Powered by <span class="glow">Flutterwave</span> — Secure & Global Payments</p>
+  </footer>
+
+  <script src="https://checkout.flutterwave.com/v3.js"></script>
+<script src="buycoins.js"></script>
+</body>
+</html>

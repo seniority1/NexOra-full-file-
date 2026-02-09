@@ -1,0 +1,73 @@
+/* === Background Animation === */
+body {
+  margin: 0;
+  font-family: "Poppins", sans-serif;
+  background: linear-gradient(135deg, #0a0a0a, #111122, #001f3f);
+  background-size: 300% 300%;
+  animation: gradientShift 12s ease infinite;
+  color: #fff;
+  height: 100vh;
+  overflow: hidden;
+}
+
+@keyframes gradientShift {
+  0% { background-position: 0% 50%; }
+  50% { background-position: 100% 50%; }
+  100% { background-position: 0% 50%; }
+}
+
+:root {
+  --soft-green: #00ff88;
+}
+
+/* === Hero Section === */
+.hero {
+  text-align: center;
+  margin-top: 20vh;
+}
+
+.hero h1 {
+  font-size: 2.8rem;
+  font-weight: 600;
+}
+
+#dynamic-text {
+  color: var(--soft-green);
+  text-shadow: 0 0 4px var(--soft-green);
+}
+
+.hero p {
+  font-size: 1.1rem;
+  opacity: 0.85;
+  margin-top: 10px;
+}
+
+/* === Buttons === */
+.buttons {
+  margin-top: 25px;
+}
+
+.btn {
+  padding: 12px 26px;
+  border-radius: 8px;
+  background: var(--soft-green);
+  color: #000;
+  text-decoration: none;
+  margin: 0 10px;
+  font-weight: 600;
+  transition: 0.3s ease;
+}
+
+.btn:hover {
+  opacity: 0.8;
+}
+
+.btn.secondary {
+  background: transparent;
+  border: 2px solid var(--soft-green);
+  color: var(--soft-green);
+}
+
+.btn.secondary:hover {
+  background: rgba(40, 201, 140, 0.15);
+}

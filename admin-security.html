@@ -1,0 +1,227 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>NexOra | Security Logs</title>
+    <link rel="stylesheet" href="admin-security.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+    <style>
+        /* Specific Log Enhancements */
+        .log-list {
+            display: flex;
+            flex-direction: column;
+            gap: 15px;
+            margin-top: 20px;
+        }
+
+        .log-entry {
+            background: var(--card-bg);
+            border: 1px solid var(--border);
+            border-left: 4px solid #8b949e;
+            padding: 20px;
+            border-radius: 4px 12px 12px 4px;
+            transition: 0.3s;
+        }
+
+        .log-entry:hover {
+            transform: translateX(10px);
+            background: rgba(255, 255, 255, 0.02);
+        }
+
+        .log-entry.success { border-left-color: var(--neon-green); }
+        .log-entry.failed { border-left-color: var(--neon-red); }
+
+        .log-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: flex-start;
+            margin-bottom: 10px;
+        }
+
+        .log-email { font-weight: bold; color: var(--text-main); font-size: 16px; }
+        .log-time { font-size: 12px; color: var(--text-dim); }
+        .log-ip { color: var(--neon-green); font-family: monospace; font-size: 14px; margin: 5px 0; }
+        .log-reason { font-size: 14px; font-weight: 600; margin-top: 8px; }
+        .log-entry.failed .log-reason { color: var(--neon-red); }
+        .log-entry.success .log-reason { color: var(--neon-green); }
+
+        .device-info {
+            font-size: 12px;
+            color: var(--text-dim);
+            background: rgba(0,0,0,0.2);
+            padding: 8px;
+            border-radius: 6px;
+            margin-top: 10px;
+            word-break: break-all;
+        }
+
+        .close-sidebar {
+            display: none;
+            background: none;
+            border: none;
+            color: var(--neon-red);
+            font-size: 24px;
+            position: absolute;
+            top: 20px;
+            right: 20px;
+            cursor: pointer;
+            z-index: 1001;
+        }
+
+        @media (max-width: 768px) {
+            .close-sidebar { display: block; }
+        }
+    </style>
+</head>
+<body>
+    <div class="dashboard-container">
+        <nav class="sidebar" id="sidebar">
+            <button id="closeSidebar" class="close-sidebar"><i class="fas fa-times"></i></button>
+            <div class="logo">NexOra <span>Admin</span></div>
+            <ul class="nav-links">
+                <li><a href="admin-dashboard.html"><i class="fas fa-chart-line"></i> Dashboard</a></li>
+                <li><a href="admin-bots.html"><i class="fas fa-robot"></i> Manage Bots</a></li>
+                <li><a href="admin-users.html"><i class="fas fa-users"></i> Users</a></li>
+                <li><a href="addcoins.html"><i class="fas fa-coins"></i> Add Coins</a></li>
+                <li><a href="admin-gifted.html"><i class="fas fa-gift"></i> Gift Logs</a></li>
+                <li><a href="admin-ban-unban.html"><i class="fas fa-user-slash"></i> Ban / Unban</a></li>
+                <li><a href="devices.html"><i class="fas fa-mobile-alt"></i> Devices</a></li>
+                <li><a href="admin-broadcast.html"><i class="fas fa-broadcast-tower"></i> Broadcast</a></li>
+                <li class="active"><a href="admin-security.html"><i class="fas fa-shield-alt"></i> Security Logs</a></li>
+                <li><a href="admin-messages.html"><i class="fas fa-envelope"></i> Messages</a></li>
+                <li><a href="adminNotifications.html"><i class="fas fa-bell"></i> Notifications</a></li>
+                <li><a href="#" class="logout" id="logoutBtn"><i class="fas fa-sign-out-alt"></i> Logout</a></li>
+            </ul>
+        </nav>
+
+        <main class="content">
+            <header>
+                <button id="menuBtn" class="menu-btn"><i class="fas fa-bars"></i></button>
+                <h1>Security Audit</h1>
+                <div class="search-box">
+                    <input type="text" id="logSearch" placeholder="Search IP, Email or Reason...">
+                </div>
+            </header>
+
+            <div class="action-bar" style="display: flex; justify-content: flex-end; margin-bottom: 20px;">
+                <button id="clearLogsBtn" class="delete-btn" style="padding: 10px 20px;">
+                    <i class="fas fa-broom"></i> Wipe Audit Logs
+                </button>
+            </div>
+
+            <div id="logsContainer" class="log-list">
+                <div style="text-align:center; padding:50px; color:var(--text-dim);">
+                    <i class="fas fa-spinner fa-spin"></i> Synchronizing security data...
+                </div>
+            </div>
+        </main>
+    </div>
+
+    <script>
+        const token = localStorage.getItem("adminToken");
+        if (!token) location.href = "admin-login.html";
+
+        // Helper: Time Ago Logic
+        function timeAgo(date) {
+            const now = new Date();
+            const past = new Date(date);
+            const seconds = Math.floor((now - past) / 1000);
+            if (seconds < 60) return `${seconds}s ago`;
+            const minutes = Math.floor(seconds / 60);
+            if (minutes < 60) return `${minutes}m ago`;
+            const hours = Math.floor(minutes / 60);
+            if (hours < 24) return `${hours}h ago`;
+            const days = Math.floor(hours / 24);
+            return `${days}d ago`;
+        }
+
+        // UI Element Selection
+        const sidebar = document.getElementById("sidebar");
+        const menuBtn = document.getElementById("menuBtn");
+        const closeSidebar = document.getElementById("closeSidebar");
+        const logsContainer = document.getElementById("logsContainer");
+        const logSearch = document.getElementById("logSearch");
+        const clearLogsBtn = document.getElementById("clearLogsBtn");
+
+        // Sidebar Navigation
+        menuBtn.onclick = (e) => { e.stopPropagation(); sidebar.classList.add("open"); };
+        closeSidebar.onclick = () => sidebar.classList.remove("open");
+        document.getElementById("logoutBtn").onclick = () => { localStorage.clear(); location.href = "admin-login.html"; };
+
+        let allLogs = [];
+
+        async function fetchLogs() {
+            try {
+                const res = await fetch("https://nexora-backend-qhhc.onrender.com/api/admin/security", {
+                    headers: { "Authorization": `Bearer ${token}` }
+                });
+                const data = await res.json();
+                if (data.success) {
+                    allLogs = data.logs;
+                    renderLogs(allLogs);
+                }
+            } catch (err) {
+                logsContainer.innerHTML = `<div style="color:var(--neon-red); text-align:center;">Communication error with NexOra Security Hub.</div>`;
+            }
+        }
+
+        function renderLogs(logs) {
+            if (logs.length === 0) {
+                logsContainer.innerHTML = `<div style="text-align:center; color:var(--text-dim);">No security events recorded.</div>`;
+                return;
+            }
+
+            logsContainer.innerHTML = logs.map(log => `
+                <div class="log-entry ${log.success ? 'success' : 'failed'}">
+                    <div class="log-header">
+                        <span class="log-email">${log.email || 'SYSTEM'}</span>
+                        <span class="log-time" title="${new Date(log.createdAt).toLocaleString()}">${timeAgo(log.createdAt)}</span>
+                    </div>
+                    <div class="log-ip"><i class="fas fa-network-wired"></i> ${log.ip}</div>
+                    <div class="log-reason">${log.reason}</div>
+                    <div class="device-info">
+                        <i class="fas fa-laptop-code"></i> ${log.deviceInfo || 'Unknown Client'}
+                    </div>
+                </div>
+            `).join('');
+        }
+
+        // Live filtering
+        logSearch.addEventListener("input", (e) => {
+            const term = e.target.value.toLowerCase();
+            const filtered = allLogs.filter(l => 
+                l.email?.toLowerCase().includes(term) || 
+                l.ip?.includes(term) || 
+                l.reason?.toLowerCase().includes(term)
+            );
+            renderLogs(filtered);
+        });
+
+        // Wipe Logs (Engine Optimization)
+        clearLogsBtn.onclick = async () => {
+            if (!confirm("⚠️ PERMANENT ACTION: Clear all security audit logs from the database?")) return;
+            
+            try {
+                const res = await fetch("https://nexora-backend-qhhc.onrender.com/api/admin/security/clear", {
+                    method: "DELETE",
+                    headers: { "Authorization": `Bearer ${token}` }
+                });
+                
+                const data = await res.json();
+                if (data.success) {
+                    alert(data.message || "Security ledger cleared.");
+                    allLogs = [];
+                    renderLogs([]);
+                } else {
+                    alert("NexOra Node Error: " + data.message);
+                }
+            } catch (err) {
+                alert("Execution Failure: Failed to communicate with the clearing endpoint.");
+            }
+        };
+
+        fetchLogs();
+    </script>
+</body>
+</html>

@@ -1,0 +1,267 @@
+/* ==== NexOra Dashboard ==== */
+body {
+  margin: 0;
+  font-family: "Poppins", sans-serif;
+  background: linear-gradient(135deg, #0a0a0a, #111122, #001f3f);
+  color: #fff;
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+  overflow-y: auto;
+}
+
+/* --- Topbar Update --- */
+.topbar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between; /* Keeps logo left and menu button right */
+  background: rgba(10, 10, 10, 0.7);
+  border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+  padding: 15px 25px;
+  backdrop-filter: blur(12px);
+  position: sticky;
+  top: 0;
+  z-index: 100;
+}
+
+/* Logo and Text Styling */
+.logo-container {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+}
+
+.nav-logo {
+    height: 40px; 
+    width: auto;
+    border-radius: 5px; 
+    display: block;
+}
+
+.logo-text {
+    font-size: 1.5rem;
+    font-weight: 800;
+    letter-spacing: -0.5px;
+    display: flex;
+    margin: 0;
+}
+
+.nex-part {
+    color: #FFFFFF;
+}
+
+.ora-part {
+    color: #00E5FF; /* Official NexOra Cyan */
+}
+
+/* === Neon Branding Elements === */
+.username {
+  color: #00E5FF; /* Updated from Green to Cyan */
+  font-weight: 600;
+}
+
+#coinBalance, #activeBotsCount {
+  color: #00E5FF; /* Updated from Green to Cyan */
+  font-weight: bold;
+}
+
+.activity h3 {
+  color: #00E5FF; /* Updated from Green to Cyan */
+  letter-spacing: 1px;
+}
+
+.menu-btn {
+  background: transparent;
+  border: none;
+  color: #00E5FF; /* Updated from Green to Cyan */
+  font-size: 22px;
+  cursor: pointer;
+}
+
+/* === Sidebar (Updated for Right-Side & Cyan Brand) === */
+.sidebar {
+  position: fixed;
+  right: -260px; /* Switched from left to right */
+  top: 0;
+  width: 240px;
+  height: 100vh;
+  background: rgba(10, 10, 10, 0.95);
+  backdrop-filter: blur(15px);
+  border-left: 1px solid rgba(0, 229, 255, 0.25); /* Border on inner edge */
+  box-shadow: -5px 0 25px rgba(0, 0, 0, 0.5);
+  transition: right 0.3s ease; /* Transition updated to right */
+  z-index: 1000;
+  display: flex;
+  flex-direction: column;
+}
+
+.sidebar.open {
+  right: 0; /* Slides in from right */
+}
+
+.sidebar-header {
+  padding: 15px;
+  display: flex;
+  justify-content: flex-start; /* X button on the inner edge */
+}
+
+.menu-container {
+  flex: 1;
+  overflow-y: auto;
+  padding-bottom: 40px;
+}
+
+.menu-container::-webkit-scrollbar { width: 6px; }
+.menu-container::-webkit-scrollbar-thumb { 
+  background: #00E5FF; /* NexOra Cyan */
+  border-radius: 3px; 
+}
+
+.close-btn {
+  background: transparent;
+  border: none;
+  color: #00E5FF; /* NexOra Cyan */
+  font-size: 20px;
+  cursor: pointer;
+}
+
+/* === Sidebar Menu Links (Left-to-Right Flow) === */
+.menu a {
+  display: block;
+  color: #bbb;
+  text-decoration: none;
+  padding: 12px 20px;
+  transition: 0.3s ease;
+  text-align: left; /* Text aligns from left to right */
+  border-left: 3px solid transparent; 
+}
+
+.menu a:hover, .menu a.active {
+  color: #00E5FF; 
+  background: rgba(0, 229, 255, 0.08);
+  border-left: 3px solid #00E5FF; /* Indicator on the left side of text */
+}
+
+.logout { 
+  color: #ff5555 !important; 
+}
+
+.logout:hover {
+  background: rgba(255, 85, 85, 0.1) !important;
+  border-left: 3px solid #ff5555;
+}
+
+/* Overlay Update */
+#overlay {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  background: rgba(0, 0, 0, 0.6);
+  backdrop-filter: blur(3px);
+  display: none;
+  opacity: 0;
+  z-index: 500;
+  transition: opacity 0.3s ease;
+}
+
+/* === Content & Cards === */
+.content {
+  padding: 20px;
+  flex: 1;
+}
+
+.stats {
+  display: flex;
+  gap: 20px;
+  margin: 20px 0;
+}
+
+.card {
+  background: rgba(255, 255, 255, 0.08);
+  border-radius: 12px;
+  padding: 20px;
+  flex: 1;
+  text-align: center;
+  /* Updated shadow and border to NexOra Cyan */
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.3);
+  border: 1px solid rgba(0, 229, 255, 0.1);
+  transition: transform 0.3s ease, box-shadow 0.3s ease, border-color 0.3s ease;
+}
+
+.card:hover {
+  transform: translateY(-4px);
+  /* Electric Cyan Glow on hover */
+  box-shadow: 0 0 20px rgba(0, 229, 255, 0.25);
+  border-color: rgba(0, 229, 255, 0.6);
+}
+
+.activity {
+  background: rgba(255, 255, 255, 0.05);
+  border-radius: 12px;
+  padding: 20px;
+  box-shadow: 0 4px 15px rgba(0, 0, 0, 0.2);
+  border: 1px solid rgba(255, 255, 255, 0.05);
+}
+
+/* === Menu Button === */
+.menu-btn {
+  background: transparent;
+  border: none;
+  color: #00E5FF; /* NexOra Cyan */
+  font-size: 22px;
+  cursor: pointer;
+  transition: color 0.3s ease;
+}
+
+.menu-btn:hover {
+  color: #ffffff;
+}
+
+/* === Footer Update === */
+.dashboard-footer {
+  background: rgba(10, 10, 10, 0.95);
+  border-top: 1px solid rgba(0, 229, 255, 0.2); /* Cyan border line */
+  padding: 30px 20px;
+  text-align: center;
+  margin-top: auto;
+}
+
+.nav-links {
+  list-style: none;
+  display: flex;
+  justify-content: center;
+  gap: 25px;
+  padding: 0;
+}
+
+.nav-links li a {
+  text-decoration: none;
+  color: #bbb;
+  font-size: 0.9rem;
+  transition: 0.3s;
+}
+
+.nav-links li a:hover { 
+  color: #00E5FF; /* NexOra Cyan */
+  text-shadow: 0 0 8px rgba(0, 229, 255, 0.5);
+}
+
+@media (max-width: 600px) {
+  .nav-links { flex-direction: column; gap: 15px; }
+  .stats { flex-direction: column; }
+}
+
+/* 🚀 NexOra Pulse Animation (Updated from Purple to Cyan) */
+@keyframes notif-pulse {
+  0% { transform: scale(1); box-shadow: 0 0 0 0 rgba(0, 229, 255, 0.6); }
+  70% { transform: scale(1.1); box-shadow: 0 0 0 10px rgba(0, 229, 255, 0); }
+  100% { transform: scale(1); box-shadow: 0 0 0 0 rgba(0, 229, 255, 0); }
+}
+
+.pulse-active {
+  animation: notif-pulse 2s infinite;
+  background-color: #00E5FF !important; /* Cyan Pulse for active state */
+  color: #000 !important;
+}

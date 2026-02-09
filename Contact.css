@@ -1,0 +1,260 @@
+/* ==== NexOra Public Theme ==== */
+body {
+  margin: 0;
+  font-family: "Poppins", sans-serif;
+  /* Deep Midnight Gradient with NexOra Depth */
+  background: radial-gradient(circle at 50% 50%, #0d1117 0%, #050505 100%);
+  background-attachment: fixed;
+  color: #ffffff;
+  min-height: 100vh;
+  line-height: 1.6;
+  overflow-x: hidden;
+  position: relative;
+}
+
+/* Optional: Adding a subtle ambient overlay for the 'Empire' vibe */
+body::before {
+  content: "";
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  background: 
+    radial-gradient(circle at 20% 30%, rgba(0, 229, 255, 0.03) 0%, transparent 40%),
+    radial-gradient(circle at 80% 70%, rgba(0, 229, 255, 0.03) 0%, transparent 40%);
+  pointer-events: none;
+  z-index: -1;
+}
+
+
+/* ==== NexOra Responsive Grid Navigation ==== */
+
+.topnav {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 15px 20px;
+  background: rgba(0, 0, 0, 0.6);
+  backdrop-filter: blur(12px);
+  border-bottom: 1px solid rgba(0, 229, 255, 0.2);
+  position: sticky;
+  top: 0;
+  z-index: 1000;
+}
+
+.topnav .logo {
+  font-size: 1.4rem;
+  font-weight: 800;
+  color: #fff;
+  flex-shrink: 0; /* Prevents logo from squishing */
+}
+
+/* 📱 Mobile First: 2x2 Grid Layout */
+.nav-links {
+  list-style: none;
+  display: grid;
+  /* This creates the 2-column layout you asked for */
+  grid-template-columns: repeat(2, auto); 
+  gap: 8px 25px; /* 8px vertical spacing | 25px horizontal spacing */
+  margin: 0;
+  padding: 0;
+  text-align: right;
+}
+
+.nav-links li a {
+  text-decoration: none;
+  color: #bbb;
+  font-weight: 600;
+  font-size: 0.85rem;
+  transition: 0.3s;
+  text-transform: uppercase;
+  letter-spacing: 0.5px;
+}
+
+/* Specific highlight for Active/Hover */
+.nav-links li a.active,
+.nav-links li a:hover {
+  color: #00E5FF;
+  text-shadow: 0 0 10px rgba(0, 229, 255, 0.5);
+}
+
+/* 💻 Desktop View: Switch to a single line for wider screens */
+@media (min-width: 768px) {
+  .nav-links {
+    display: flex; /* Back to one line on PC */
+    gap: 30px;
+  }
+  
+  .nav-links li a {
+    font-size: 0.95rem;
+  }
+}
+
+
+/* ==== NexOra Professional Content & Contact ==== */
+
+/* Main Content */
+.content {
+  padding: 60px 20px;
+  max-width: 1000px;
+  margin: auto;
+}
+
+.content h2 {
+  font-size: 2.2rem;
+  font-weight: 800;
+  margin-bottom: 15px;
+  color: #fff;
+}
+
+/* Highlight specifically for NexOra accent color */
+.content h2 span {
+  color: #00E5FF;
+}
+
+.content p {
+  margin-bottom: 30px;
+  color: #aaa;
+  line-height: 1.6;
+}
+
+.contact-container {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 30px;
+}
+
+/* Professional Contact Form */
+form {
+  flex: 1.5; /* Form is slightly wider */
+  min-width: 280px;
+  background: rgba(255, 255, 255, 0.03);
+  padding: 30px;
+  border-radius: 20px;
+  border: 1px solid rgba(0, 229, 255, 0.1);
+}
+
+form label {
+  display: block;
+  margin-top: 15px;
+  font-weight: 500;
+  color: #eee;
+  font-size: 0.9rem;
+}
+
+form input,
+form textarea {
+  width: 100%;
+  margin-top: 8px;
+  padding: 12px 15px;
+  border-radius: 10px;
+  border: 1px solid rgba(255, 255, 255, 0.1);
+  outline: none;
+  background: rgba(0, 0, 0, 0.2);
+  color: #fff;
+  transition: 0.3s;
+  font-family: inherit;
+}
+
+form input:focus,
+form textarea:focus {
+  border-color: #00E5FF;
+  background: rgba(0, 229, 255, 0.02);
+}
+
+form button {
+  margin-top: 25px;
+  padding: 14px 25px;
+  border: none;
+  border-radius: 10px;
+  background: #00E5FF;
+  color: #000;
+  font-weight: 800;
+  text-transform: uppercase;
+  letter-spacing: 1px;
+  cursor: pointer;
+  transition: 0.3s ease;
+  width: 100%;
+}
+
+form button:hover {
+  background: #fff;
+  transform: translateY(-2px);
+}
+
+/* Contact Info Card */
+.contact-info {
+  flex: 1;
+  min-width: 250px;
+  background: rgba(255, 255, 255, 0.03);
+  padding: 30px;
+  border-radius: 20px;
+  border: 1px solid rgba(255, 255, 255, 0.05);
+}
+
+.contact-info h3 {
+  color: #00E5FF;
+  margin-bottom: 15px;
+}
+
+.contact-info a {
+  color: #00E5FF;
+  text-decoration: none;
+  font-weight: 500;
+}
+
+.contact-info a:hover {
+  text-decoration: underline;
+}
+
+/* Social Icons - Clean Version */
+.social-icons {
+  margin-top: 20px;
+  display: flex;
+  gap: 20px;
+}
+
+.social-icons a {
+  position: relative;
+  font-size: 26px;
+  color: #fff; /* White icons, cyan on hover */
+  transition: 0.3s ease;
+}
+
+.social-icons a:hover {
+  color: #00E5FF;
+  transform: translateY(-5px);
+}
+
+/* Clean Tooltip for social icons */
+.social-icons a::after {
+  content: attr(data-name);
+  position: absolute;
+  bottom: 130%;
+  left: 50%;
+  transform: translateX(-50%);
+  background: #00E5FF;
+  color: #000;
+  padding: 5px 10px;
+  border-radius: 6px;
+  white-space: nowrap;
+  opacity: 0;
+  pointer-events: none;
+  transition: 0.3s ease;
+  font-size: 11px;
+  font-weight: 700;
+}
+
+.social-icons a:hover::after {
+  opacity: 1;
+}
+
+/* Professional Footer */
+footer {
+  text-align: center;
+  padding: 30px;
+  background: rgba(0, 0, 0, 0.5);
+  border-top: 1px solid rgba(255, 255, 255, 0.05);
+  margin-top: 60px;
+}

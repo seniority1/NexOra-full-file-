@@ -1,0 +1,235 @@
+/* admin-ban.css — NexOra God Mode Styling */
+
+:root {
+    --bg-dark: #0d1117;
+    --card-bg: #161b22;
+    --sidebar-bg: #0d1117;
+    --neon-green: #00ff88;
+    --neon-red: #ff4444;
+    --text-main: #ffffff;
+    --text-dim: #8b949e;
+    --border: #30363d;
+    --transition: 0.3s ease;
+}
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    font-family: 'Inter', 'Segoe UI', sans-serif;
+}
+
+body {
+    background-color: var(--bg-dark);
+    color: var(--text-main);
+    overflow-x: hidden;
+}
+
+/* --- LAYOUT --- */
+.dashboard-container {
+    display: flex;
+    min-height: 100vh;
+}
+
+/* --- SIDEBAR --- */
+.sidebar {
+    width: 260px;
+    background: var(--sidebar-bg);
+    border-right: 1px solid var(--border);
+    padding: 20px;
+    display: flex;
+    flex-direction: column;
+    position: fixed;
+    height: 100vh;
+    transition: var(--transition);
+    z-index: 1000;
+}
+
+.logo {
+    font-size: 24px;
+    font-weight: bold;
+    color: var(--text-main);
+    margin-bottom: 40px;
+    text-align: center;
+}
+
+.logo span {
+    color: var(--neon-green);
+    font-size: 14px;
+    text-transform: uppercase;
+    letter-spacing: 2px;
+}
+
+.nav-links {
+    list-style: none;
+}
+
+.nav-links li {
+    margin-bottom: 8px;
+}
+
+.nav-links a {
+    text-decoration: none;
+    color: var(--text-dim);
+    display: flex;
+    align-items: center;
+    padding: 12px 15px;
+    border-radius: 10px;
+    transition: var(--transition);
+    font-size: 14px;
+}
+
+.nav-links li.active a, 
+.nav-links a:hover {
+    background: rgba(0, 255, 136, 0.08);
+    color: var(--neon-green);
+}
+
+.nav-links a i {
+    margin-right: 12px;
+    width: 20px;
+    text-align: center;
+}
+
+.nav-links .logout:hover {
+    background: rgba(255, 68, 68, 0.08);
+    color: var(--neon-red);
+}
+
+/* --- MAIN CONTENT --- */
+.content {
+    flex: 1;
+    margin-left: 260px;
+    padding: 40px;
+    transition: var(--transition);
+}
+
+header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 50px;
+}
+
+header h1 {
+    font-size: 26px;
+    font-weight: 600;
+}
+
+.menu-btn {
+    display: none;
+    background: none;
+    border: none;
+    color: white;
+    font-size: 22px;
+    cursor: pointer;
+}
+
+/* --- BAN FORM SPECIFICS --- */
+.ban-wrapper {
+    background: var(--card-bg);
+    padding: 40px;
+    border-radius: 20px;
+    max-width: 550px;
+    margin: 0 auto;
+    border: 1px solid var(--border);
+    text-align: center;
+    box-shadow: 0 10px 30px rgba(0, 0, 0, 0.3);
+}
+
+.ban-input, .ban-textarea {
+    width: 100%;
+    padding: 16px;
+    margin: 12px 0;
+    border-radius: 12px;
+    font-size: 15px;
+    border: 1px solid var(--border);
+    background: #0d1117;
+    color: white;
+    outline: none;
+    transition: border 0.3s;
+}
+
+.ban-input:focus, .ban-textarea:focus {
+    border-color: var(--neon-green);
+}
+
+.ban-textarea {
+    height: 120px;
+    resize: none;
+}
+
+.btn-action {
+    width: 100%;
+    padding: 16px;
+    margin: 10px 0;
+    border-radius: 12px;
+    font-size: 15px;
+    font-weight: 700;
+    cursor: pointer;
+    border: none;
+    transition: 0.3s;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 10px;
+    text-transform: uppercase;
+    letter-spacing: 1px;
+}
+
+.ban-btn {
+    background: rgba(255, 68, 68, 0.1);
+    color: var(--neon-red);
+    border: 1px solid var(--neon-red);
+}
+
+.ban-btn:hover {
+    background: var(--neon-red);
+    color: white;
+    box-shadow: 0 0 20px rgba(255, 68, 68, 0.3);
+}
+
+.unban-btn {
+    background: rgba(0, 255, 136, 0.1);
+    color: var(--neon-green);
+    border: 1px solid var(--neon-green);
+}
+
+.unban-btn:hover {
+    background: var(--neon-green);
+    color: #000;
+    box-shadow: 0 0 20px rgba(0, 255, 136, 0.3);
+}
+
+.result-box {
+    margin-top: 25px;
+    padding: 15px;
+    border-radius: 12px;
+    font-size: 14px;
+}
+
+/* --- MOBILE RESPONSIVE --- */
+@media (max-width: 992px) {
+    .sidebar {
+        left: -260px;
+    }
+    .sidebar.open {
+        left: 0;
+    }
+    .content {
+        margin-left: 0;
+        padding: 25px;
+    }
+    .menu-btn {
+        display: block;
+    }
+}
+
+@media (max-width: 480px) {
+    .ban-wrapper {
+        padding: 25px 20px;
+    }
+    header h1 {
+        font-size: 20px;
+    }
+}

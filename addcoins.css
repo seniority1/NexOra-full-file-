@@ -1,0 +1,141 @@
+/* addcoins.css — NexOra Economy & Sidebar Theme */
+
+:root {
+    --bg-dark: #0a0b10;
+    --card-bg: #161b22;
+    --neon-green: #00ff88;
+    --neon-red: #ff4444;
+    --text-main: #ffffff;
+    --text-dim: #8b949e;
+    --sidebar-width: 260px;
+}
+
+* {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+}
+
+body {
+    font-family: 'Segoe UI', Roboto, sans-serif;
+    background-color: var(--bg-dark);
+    color: var(--text-main);
+    overflow-x: hidden;
+}
+
+.dashboard-container { display: flex; min-height: 100vh; }
+
+/* --- SIDEBAR --- */
+.sidebar {
+    width: var(--sidebar-width);
+    background: var(--card-bg);
+    padding: 25px;
+    border-right: 1px solid #30363d;
+    transition: 0.3s ease;
+}
+
+.logo { font-size: 24px; font-weight: bold; color: var(--neon-green); margin-bottom: 40px; }
+.logo span { color: white; font-size: 14px; opacity: 0.8; }
+
+.nav-links { list-style: none; }
+.nav-links li { margin-bottom: 8px; }
+.nav-links a { 
+    color: var(--text-dim); 
+    text-decoration: none; 
+    display: flex; 
+    align-items: center; 
+    gap: 12px;
+    padding: 12px 15px;
+    border-radius: 10px;
+    transition: 0.2s;
+    font-size: 15px;
+}
+
+.nav-links li.active a, .nav-links a:hover {
+    background: rgba(0, 255, 136, 0.1);
+    color: var(--neon-green);
+}
+
+.logout { margin-top: 50px; color: var(--neon-red) !important; }
+
+/* --- CONTENT AREA --- */
+.content { flex: 1; padding: 30px; width: 100%; }
+
+header { 
+    display: flex; 
+    justify-content: space-between; 
+    align-items: center; 
+    margin-bottom: 30px; 
+}
+
+h1 { font-size: 28px; font-weight: 600; }
+
+/* --- STAT CARD --- */
+.stats-row { margin-bottom: 30px; }
+.stat-card { 
+    background: var(--card-bg); 
+    padding: 20px; 
+    border-radius: 15px; 
+    border-left: 4px solid var(--neon-green);
+    max-width: 300px;
+}
+.stat-card p { color: var(--text-dim); font-size: 14px; margin-bottom: 5px; }
+
+/* --- FORM CONTAINER (THE BOX) --- */
+.table-container { 
+    background: var(--card-bg); 
+    border-radius: 16px; 
+    border: 1px solid #30363d;
+    box-shadow: 0 10px 30px rgba(0,0,0,0.4);
+}
+
+input {
+    border: 1px solid #30363d;
+    transition: 0.3s;
+}
+
+input:focus {
+    border-color: var(--neon-green) !important;
+    box-shadow: 0 0 10px rgba(0, 255, 136, 0.1);
+}
+
+/* --- BUTTONS --- */
+.btn-secondary {
+    background: transparent;
+    border: 1px solid var(--neon-green);
+    color: var(--neon-green);
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    font-weight: 600;
+    width: 100%;
+    transition: 0.3s;
+}
+
+.btn-secondary:hover {
+    background: var(--neon-green);
+    color: #000;
+    transform: translateY(-2px);
+    box-shadow: 0 5px 15px rgba(0, 255, 136, 0.3);
+}
+
+/* --- MOBILE RESPONSIVENESS --- */
+.menu-btn { display: none; background: none; border: none; color: white; font-size: 24px; cursor: pointer; }
+
+@media (max-width: 768px) {
+    .sidebar { 
+        display: none; 
+        position: fixed; 
+        z-index: 9999; 
+        left: 0; top: 0; height: 100vh; 
+        width: var(--sidebar-width);
+        box-shadow: 10px 0 30px rgba(0,0,0,0.8);
+    }
+    .sidebar.open { display: block !important; }
+    .menu-btn { display: block; }
+    .table-container { max-width: 100% !important; }
+}
+
+/* Status Message Styles */
+.success-msg { color: var(--neon-green); }
+.error-msg { color: var(--neon-red); }

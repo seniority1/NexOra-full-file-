@@ -1,0 +1,141 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>NexOra | Gift Logs</title>
+    <link rel="stylesheet" href="admin-gifted.css"> 
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+    <style>
+        /* Unified Sidebar Close Button Styling */
+        .close-sidebar {
+            display: none;
+            background: none;
+            border: none;
+            color: var(--neon-red);
+            font-size: 24px;
+            position: absolute;
+            top: 20px;
+            right: 20px;
+            cursor: pointer;
+            z-index: 1001;
+        }
+
+        .tooltip-wrapper {
+            position: relative;
+            display: inline-block;
+        }
+
+        .tooltip-text {
+            visibility: hidden;
+            width: 100px;
+            background-color: #161b22;
+            color: #fff;
+            text-align: center;
+            border-radius: 6px;
+            padding: 5px;
+            position: absolute;
+            z-index: 1;
+            bottom: 125%;
+            left: 50%;
+            margin-left: -50px;
+            opacity: 0;
+            transition: opacity 0.3s;
+            font-size: 12px;
+            border: 1px solid #30363d;
+        }
+
+        .tooltip-wrapper:hover .tooltip-text {
+            visibility: visible;
+            opacity: 1;
+        }
+
+        @media (max-width: 768px) {
+            .close-sidebar {
+                display: block;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="dashboard-container">
+        <nav class="sidebar" id="sidebar">
+            <button id="closeSidebar" class="close-sidebar">
+                <i class="fas fa-times"></i>
+            </button>
+
+            <div class="logo">NexOra <span>Admin</span></div>
+            <ul class="nav-links">
+                <li><a href="admin-dashboard.html"><i class="fas fa-chart-line"></i> Dashboard</a></li>
+                <li><a href="admin-bots.html"><i class="fas fa-robot"></i> Manage Bots</a></li>
+                <li><a href="admin-users.html"><i class="fas fa-users"></i> Users</a></li>
+                <li><a href="addcoins.html"><i class="fas fa-coins"></i> Add Coins</a></li>
+                <li class="active"><a href="admin-gifted.html"><i class="fas fa-gift"></i> Gift Logs</a></li>
+                <li><a href="admin-ban-unban.html"><i class="fas fa-user-slash"></i> Ban / Unban</a></li>
+                <li><a href="device.html"><i class="fas fa-mobile-alt"></i> Devices</a></li>
+                <li><a href="admin-broadcast.html"><i class="fas fa-broadcast-tower"></i> Broadcast</a></li>
+                <li><a href="admin-security.html"><i class="fas fa-shield-alt"></i> Security Logs</a></li>
+                <li><a href="#" class="logout" id="logoutBtn"><i class="fas fa-sign-out-alt"></i> Logout</a></li>
+            </ul>
+        </nav>
+
+        <main class="content">
+            <header>
+                <button id="menuBtn" class="menu-btn"><i class="fas fa-bars"></i></button>
+                <h1>Gifted Transactions</h1>
+                <div class="search-box">
+                    <input type="text" id="giftSearch" placeholder="Search by recipient...">
+                </div>
+            </header>
+
+            <div class="stats-row">
+                <div class="stat-card">
+                    <p>Total Gifted Users</p>
+                    <h2 id="totalGiftedCount">0</h2>
+                </div>
+                <div class="stat-card"> 
+                    <p>Total Coins Distributed</p>
+                    <h2 id="totalCoinsGifted">0</h2>
+                </div>
+            </div>
+
+            <div class="action-bar" style="margin-bottom: 20px; display: flex; gap: 15px; justify-content: flex-end; padding-right: 10px;">
+                <div class="tooltip-wrapper">
+                    <button onclick="downloadGiftCSV()" class="btn-icon btn-secondary" style="background: rgba(0, 255, 136, 0.1); color: var(--neon-green); border: 1px solid var(--neon-green); padding: 10px 15px; border-radius: 8px; cursor: pointer;">
+                        <i class="fas fa-file-export"></i>
+                    </button>
+                    <span class="tooltip-text">Export CSV</span>
+                </div>
+
+                <div class="tooltip-wrapper">
+                    <button onclick="clearAllGiftLogs()" class="btn-icon btn-danger" style="background: rgba(255, 68, 68, 0.1); color: var(--neon-red); border: 1px solid var(--neon-red); padding: 10px 15px; border-radius: 8px; cursor: pointer;">
+                        <i class="fas fa-trash-alt"></i>
+                    </button>
+                    <span class="tooltip-text">Wipe Ledger</span>
+                </div>
+            </div>
+
+            <div class="table-container">
+                <table>
+                    <thead>
+                        <tr>
+                            <th>Recipient</th>
+                            <th>Amount</th>
+                            <th>Admin/Source</th>
+                            <th>Date & Time</th>
+                        </tr>
+                    </thead>
+                    <tbody id="giftTableBody">
+                        <tr>
+                            <td colspan="4" style="text-align: center; padding: 50px;">
+                                <i class="fas fa-spinner fa-spin" style="color: var(--neon-green);"></i> Loading Ledger...
+                            </td>
+                        </tr>
+                    </tbody>
+                </table>
+            </div>
+        </main>
+    </div>
+    <script src="admin-gifted.js"></script>
+</body>
+</html>

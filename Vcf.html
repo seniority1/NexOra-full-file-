@@ -1,0 +1,146 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>NexOra | VCF Gainer</title>
+  <meta name="theme-color" content="#00E5FF">
+
+  <link rel="stylesheet" href="vcf.css" />
+  <link rel="icon" type="image/jpg" href="asset/logo.jpg" />
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600&display=swap" rel="stylesheet">
+  
+  <link rel="manifest" href="/manifest.json">
+<meta name="theme-color" content="#00E5FF">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<link rel="apple-touch-icon" href="asset/logo.jpg">
+
+<script>
+  if ('serviceWorker' in navigator) {
+    window.addEventListener('load', () => {
+      navigator.serviceWorker.register('/sw.js')
+        .then(reg => console.log('NexOra Engine PWA: Active'))
+        .catch(err => console.error('PWA Registration Failed:', err));
+    });
+  }
+</script>
+
+</head>
+
+
+<body>
+  
+  <div id="installBanner" style="display: none; background: #00E5FF; color: #000; padding: 15px; text-align: center; font-weight: bold; cursor: pointer;">
+    🚀 Install NexOra App for better experience! 
+    <button id="installBtn" style="margin-left: 10px; padding: 5px 15px; border: none; background: #000; color: #fff; border-radius: 5px;">Install</button>
+</div>
+
+
+<header class="topbar">
+    <div class="logo-container">
+        <img src="asset/logo.jpg" alt="NexOra Logo" class="nav-logo">
+        <h1 class="logo-text">
+            <span class="nex-part">Nex</span><span class="ora-part">Ora</span>
+        </h1>
+    </div>
+    <button id="menuBtn" class="menu-btn">☰</button>
+</header>
+
+<aside id="sidebar" class="sidebar">
+  <div class="sidebar-header">
+    <button id="closeBtn" class="close-btn">✖</button>
+  </div>
+  
+  <div class="menu-container">
+    <nav class="menu">
+      <a href="dashboard.html">🏠 Dashboard</a>
+      <a href="profile.html">👤 Profile</a>
+      <a href="buycoins.html">💎 Coins</a>
+      <a href="deployment.html">🚀 Deployments</a>
+      <a href="vcf.html" class="active">📥 VCF Gainer</a>
+      <a href="referral.html">🤝 Referrals</a>
+      <a href="transaction.html">📜 Transactions</a>
+      <a href="settings.html">⚙️ Settings</a>
+      <a href="login.html" class="logout">🚪 Logout</a>
+    </nav>
+  </div>
+</aside>
+
+<main class="content">
+  <header class="deploy-header">
+    <div class="header-text">
+      <h2 class="title">📥 VCF Gainer Engine</h2>
+      <p class="subtitle">Collect contacts and grow your audience automatically</p>
+    </div>
+    <div class="slot-badge">
+      Sessions Live: <span id="activeSlots">0</span>/5
+    </div>
+  </header>
+
+  <div id="gainerContainer" class="deployment-grid">
+    <div class="deploy-card empty-slot" onclick="openGainerModal()">
+      <div class="add-icon">+</div>
+      <span>Start New VCF Session</span>
+    </div>
+  </div>
+</main>
+
+<div id="gainerModal" class="modal">
+  <div class="modal-content deploy-card">
+    <h3>Configure VCF Session</h3>
+    
+    <label>Session Name</label>
+    <input type="text" id="sessionName" placeholder="e.g. VIP Contact Gainer" />
+    
+    <label>Session Duration</label>
+<select id="duration">
+  <option value="3">3 Minutes — Developer Test</option>
+  
+  <option value="30">30 Minutes — Free</option>
+  <option value="60">1 Hour — 50 Coins</option>
+  <option value="180">3 Hours — 100 Coins</option>
+  <option value="360">6 Hours — 200 Coins</option>
+</select>
+
+
+    <button id="startGainerBtn" class="action-btn start">🚀 Initialize Gainer</button>
+    <button onclick="closeGainerModal()" class="action-btn cancel">Cancel</button>
+  </div>
+</div>
+
+<div id="listModal" class="modal">
+  <div class="modal-content deploy-card" style="max-width: 600px;">
+    <h3 class="ora-part">Live Participant List</h3>
+    <div style="max-height: 300px; overflow-y: auto; margin: 15px 0;">
+      <table style="width: 100%; border-collapse: collapse; text-align: left;">
+        <thead>
+          <tr style="border-bottom: 1px solid #00E5FF;">
+            <th style="padding: 10px;">Name</th>
+            <th style="padding: 10px;">Number</th>
+          </tr>
+        </thead>
+        <tbody id="participantData">
+          </tbody>
+      </table>
+    </div>
+    <button onclick="closeListModal()" class="action-btn cancel">Close List</button>
+  </div>
+</div>
+
+<footer class="dashboard-footer">
+  <div class="footer-content">
+    <p>&copy; 2026 NexOra. All rights reserved.</p>
+    <ul class="nav-links">
+      <li><a href="index.html">Home</a></li>
+      <li><a href="about.html">About</a></li>
+      <li><a href="services.html">Services</a></li>
+      <li><a href="contact.html">Contact</a></li>
+    </ul>
+  </div>
+</footer>
+
+<script src="https://cdn.socket.io/4.7.2/socket.io.min.js"></script>
+<script src="vcf.js"></script>
+</body>
+</html>

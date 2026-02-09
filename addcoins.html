@@ -1,0 +1,110 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>NexOra Admin | Add Coins</title>
+    <link rel="stylesheet" href="addcoins.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+    <style>
+        /* Sidebar Close Button Styling */
+        .close-sidebar {
+            display: none;
+            background: none;
+            border: none;
+            color: var(--neon-red);
+            font-size: 24px;
+            position: absolute;
+            top: 20px;
+            right: 20px;
+            cursor: pointer;
+            z-index: 1001;
+        }
+
+        @media (max-width: 768px) {
+            .close-sidebar {
+                display: block;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="dashboard-container">
+        <nav class="sidebar" id="sidebar">
+            <button id="closeSidebar" class="close-sidebar">
+                <i class="fas fa-times"></i>
+            </button>
+
+            <div class="logo">NexOra <span>Admin</span></div>
+            <ul class="nav-links">
+                <li><a href="admin-dashboard.html"><i class="fas fa-chart-line"></i> Dashboard</a></li>
+                <li><a href="admin-bots.html"><i class="fas fa-robot"></i> Manage Bots</a></li>
+                <li><a href="admin-users.html"><i class="fas fa-users"></i> Users</a></li>
+                <li class="active"><a href="addcoins.html"><i class="fas fa-coins"></i> Add Coins</a></li>
+                <li><a href="admin-gifted.html"><i class="fas fa-gift"></i> Gift Logs</a></li>
+                <li><a href="admin-ban-unban.html"><i class="fas fa-user-slash"></i> Ban / Unban</a></li>
+                <li><a href="device.html"><i class="fas fa-mobile-alt"></i> Devices</a></li>
+                <li><a href="admin-broadcast.html"><i class="fas fa-broadcast-tower"></i> Broadcast</a></li>
+                <li><a href="admin-security.html"><i class="fas fa-shield-alt"></i> Security Logs</a></li>
+                <li><a href="#" class="logout" id="logoutBtn"><i class="fas fa-sign-out-alt"></i> Logout</a></li>
+            </ul>
+        </nav>
+
+        <main class="content">
+            <header class="fixed-header">
+                <div class="header-inner">
+                    <button id="menuBtn" class="menu-btn"><i class="fas fa-bars"></i></button>
+                    <h1>Economy Management</h1>
+                </div>
+            </header>
+
+            <div class="content-body">
+                <div class="stats-row">
+                    <div class="stat-card">
+                        <p>Current Action</p>
+                        <h2 style="color: var(--neon-green);">Add Coins to User</h2>
+                    </div>
+                </div>
+
+                <div class="table-container" style="padding: 30px; max-width: 500px; margin: 0 auto;">
+                    <form id="addCoinsForm">
+                        <div style="margin-bottom: 15px;">
+                            <label style="color: var(--text-dim); display: block; margin-bottom: 8px;">User Email</label>
+                            <input 
+                                type="email" 
+                                id="email"
+                                placeholder="Enter user email"
+                                required
+                                style="width:100%; padding:14px; border-radius:10px; border:1px solid #30363d; background:var(--bg-dark); color:white; outline:none;"
+                            />
+                        </div>
+
+                        <div style="margin-bottom: 20px;">
+                            <label style="color: var(--text-dim); display: block; margin-bottom: 8px;">Amount of Coins</label>
+                            <input 
+                                type="number" 
+                                id="amount"
+                                placeholder="Enter coins amount"
+                                required
+                                style="width:100%; padding:14px; border-radius:10px; border:1px solid #30363d; background:var(--bg-dark); color:white; outline:none;"
+                            />
+                        </div>
+
+                        <button
+                            type="submit"
+                            class="btn-secondary"
+                            style="width:100%; padding:16px; border-radius:10px; font-size:16px; cursor:pointer; justify-content: center;"
+                        >
+                            <i class="fas fa-plus-circle"></i> Add Coins
+                        </button>
+                    </form>
+                    
+                    <p id="statusMsg" style="margin-top:20px; text-align: center; min-height: 24px;"></p>
+                </div>
+            </div>
+        </main>
+    </div>
+
+    <script src="addcoins.js"></script>
+</body>
+</html>

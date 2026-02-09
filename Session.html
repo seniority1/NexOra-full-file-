@@ -1,0 +1,121 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <title>Get Session ID</title>
+  <style>
+    body { 
+      font-family: Arial, sans-serif; 
+      display: flex; 
+      justify-content: center; 
+      align-items: center; 
+      height: 100vh; 
+      background: #111; 
+      margin: 0; 
+      color: white;
+    }
+    .box {
+      background: #222;
+      padding: 30px;
+      border-radius: 12px;
+      width: 360px;
+      text-align: center;
+      box-shadow: 0 0 15px rgba(255, 255, 255, 0.1);
+    }
+    input, button {
+      width: 100%;
+      padding: 12px;
+      margin-top: 12px;
+      border-radius: 8px;
+      border: none;
+      font-size: 16px;
+    }
+    input { background: #333; color: white; }
+    button {
+      background: purple; color: white; font-weight: bold; cursor: pointer; transition: 0.2s; position: relative;
+    }
+    button:disabled { background: gray; cursor: not-allowed; }
+    p { margin-top: 15px; font-weight: bold; }
+    .success { color: #4caf50; }
+    .error { color: #f44336; }
+    .info { color: #03a9f4; }
+    .spinner {
+      border: 3px solid #f3f3f3;
+      border-top: 3px solid purple;
+      border-radius: 50%;
+      width: 18px;
+      height: 18px;
+      animation: spin 1s linear infinite;
+      display: inline-block;
+      vertical-align: middle;
+      margin-right: 8px;
+    }
+    @keyframes spin { 0% { transform: rotate(0deg); } 100% { transform: rotate(360deg); } }
+    pre { text-align: left; background: #111; padding: 10px; border-radius: 8px; max-height: 200px; overflow: auto; }
+  </style>
+</head>
+<body>
+  <div class="box">
+    <h2>Get Your Session ID</h2>
+    <input id="number" placeholder="Enter phone number" />
+    <button onclick="generate()">GET CODE</button>
+    <p id="result"></p>
+    <pre id="debug"></pre>
+  </div>
+
+  <script>
+    async function generate() {
+      const numberInput = document.getElementById("number");
+      const result = document.getElementById("result");
+      const debug = document.getElementById("debug");
+      const btn = document.querySelector("button");
+      
+      const number = numberInput.value.trim();
+      
+      // Validate: only digits, 10-15 digits
+      if (!/^\d{10,15}$/.test(number)) {
+        result.innerText = "❌ Enter a valid phone number (10-15 digits)";
+        result.className = "error";
+        debug.innerText = "";
+        return;
+      }
+      
+      // Disable button and show spinner
+      btn.disabled = true;
+      btn.innerHTML = `<span class="spinner"></span>Generating...`;
+      result.innerText = "";
+      debug.innerText = "";
+      
+      try {
+        const res = await fetch("https://session-generator-7ffn.onrender.com/pair", {
+          method: "POST",
+          headers: { "Content-Type": "application/json" },
+          body: JSON.stringify({ number }) // or try { phone: number } if needed
+        });
+        
+        const data = await res.json();
+        
+        // Show full server response for debugging
+        debug.innerText = JSON.stringify(data, null, 2);
+        
+        // Try multiple ways to find pairing code
+        const code = data.pairingCode || data.code || data.session || null;
+        if (code) {
+          result.innerText = "✅ Pairing Code: " + code;
+          result.className = "success";
+        } else {
+          result.innerText = "❌ No pairing code returned";
+          result.className = "error";
+        }
+      } catch (err) {
+        console.error(err);
+        result.innerText = "❌ Network error or server not reachable";
+        result.className = "error";
+        debug.innerText = err;
+      } finally {
+        btn.disabled = false;
+        btn.innerText = "GET CODE";
+      }
+    }
+  </script>
+</body>
+</html>

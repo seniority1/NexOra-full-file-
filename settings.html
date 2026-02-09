@@ -1,0 +1,126 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>NexOra | Settings</title>
+  <meta name="theme-color" content="#00E5FF">
+  <link rel="stylesheet" href="settings.css" />
+  <link rel="icon" type="image/png" href="asset/fav.png" />
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.2/css/all.min.css" />
+  
+  <script src="settings.js" defer></script>
+</head>
+<body>
+
+  <div id="toast-container"></div>
+
+ <header class="topbar">
+    <div class="logo-container">
+        <img src="asset/logo.jpg" alt="NexOra Logo" class="nav-logo">
+        <h1 class="logo-text">
+            <span class="nex-part">Nex</span><span class="ora-part">Ora</span>
+        </h1>
+    </div>
+
+    <button id="menuBtn" class="menu-btn">☰</button>
+</header>
+
+  </header>
+
+  <aside id="sidebar" class="sidebar">
+    <div class="sidebar-header">
+      <button id="closeBtn" class="close-btn">✖</button>
+    </div>
+    <div class="menu-container">
+      <nav class="menu">
+        <a href="dashboard.html">🏠 Dashboard</a>
+        <a href="profile.html">👤 Profile</a>
+        <a href="buycoins.html">💎 Coins</a>
+        <a href="deployment.html">🚀 Deployments</a>
+        <a href="referral.html">🤝 Referrals</a>
+        <a href="transaction.html">📜 Transactions</a>
+        <a href="settings.html" class="active">⚙️ Settings</a>
+        <a href="login.html" class="logout" id="logoutBtn">🚪 Logout</a>
+      </nav>
+    </div>
+  </aside>
+
+  <main class="content">
+    <h2>⚙️ Account Settings</h2>
+
+    <div class="settings-container">
+      
+      <section class="settings-card">
+        <h3>📱 Session Management</h3>
+        <p class="setting-desc">Manage devices currently logged into your account.</p>
+        
+        <div id="sessionList">
+          <div class="session-item active-session">
+            <div class="session-info">
+              <strong>Current Device</strong>
+              <span>Detecting...</span>
+            </div>
+            <span class="status-label">Online</span>
+          </div>
+        </div>
+
+        <button id="logoutOthersBtn" class="action-btn-danger">
+          <i class="fa fa-sign-out-alt"></i> Logout from all other devices
+        </button>
+      </section>
+
+      <section class="settings-card">
+        <h3>🔔 Notification Preferences</h3>
+        
+        <div class="setting-item toggle-item">
+          <div class="item-text">
+            <strong>Deployment Alerts</strong>
+            <span>Notify when a bot starts or expires</span>
+          </div>
+          <label class="switch">
+            <input type="checkbox" id="deployAlerts">
+            <span class="slider"></span>
+          </label>
+        </div>
+
+        <div class="setting-item toggle-item">
+          <div class="item-text">
+            <strong>System Broadcasts</strong>
+            <span>Show "Empire Alert" popups from admin</span>
+          </div>
+          <label class="switch">
+            <input type="checkbox" id="broadcastAlerts">
+            <span class="slider"></span>
+          </label>
+        </div>
+
+        <div class="setting-item toggle-item">
+          <div class="item-text">
+            <strong>Transaction Alerts</strong>
+            <span>Notify on coin purchases & referral bonuses</span>
+          </div>
+          <label class="switch">
+            <input type="checkbox" id="txAlerts">
+            <span class="slider"></span>
+          </label>
+        </div>
+      </section>
+
+    </div>
+  </main>
+
+  <footer class="dashboard-footer">
+    <div class="footer-content">
+      <p>&copy; 2025 NexOra Empire. All Rights Reserved.</p>
+      <ul class="nav-links">
+        <li><a href="index.html">Home</a></li>
+        <li><a href="about.html">About</a></li>
+        <li><a href="services.html">Services</a></li>
+        <li><a href="contact.html">Contact</a></li>
+      </ul>
+    </div>
+</footer>
+
+</body>
+</html>

@@ -1,0 +1,83 @@
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+
+  <title>NexOra - Sign Up</title>
+  <meta name="description" content="Create your NexOra account to start managing coins and deploying resources securely.">
+  <meta name="keywords" content="NexOra, sign up, create account, coins, dashboard, deploy">
+
+  <link rel="icon" type="image/png" href="asset/logo.jpg">
+  <link rel="apple-touch-icon" href="asset/logo.jpg">
+  <link rel="shortcut icon" href="asset/logo.jpg">
+
+  <meta name="theme-color" content="#00E5FF">
+
+  <meta property="og:title" content="NexOra - Sign Up">
+  <meta property="og:description" content="Create your NexOra account to start managing coins and deploying resources securely.">
+  <meta property="og:image" content="asset/fav.png">
+  <meta property="og:url" content="https://nexora.org.ng/register">
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="NexOra">
+
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="NexOra - Sign Up">
+  <meta name="twitter:description" content="Create your NexOra account to start managing coins and deploying resources securely.">
+  <meta name="twitter:image" content="asset/logo.jpg">
+
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600;700;800&display=swap" rel="stylesheet">
+
+  <link rel="stylesheet" href="register.css" />
+</head>
+
+
+<body>
+  <div class="form-container">
+    <div class="form-card">
+      <div class="form-header">
+        <div class="logo-container" style="justify-content: center; margin-bottom: 15px;">
+            <img src="asset/logo.jpg" alt="NexOra Logo" class="nav-logo" style="height: 50px;">
+            <h1 class="logo-text" style="font-size: 2rem;">
+                <span class="nex-part">Nex</span><span class="ora-part" style="color: #00E5FF;">Ora</span>
+            </h1>
+        </div>
+        <p style="color: #888; font-size: 0.95rem; margin-top: -5px;">Deploy smarter, faster, and safer.</p>
+      </div>
+
+      <h2>Create Account</h2>
+
+      <form id="registerForm">
+        <label for="name">Full Name:</label>
+        <input type="text" id="name" placeholder="Enter your name" required />
+
+        <label for="email">Email:</label>
+        <input type="email" id="email" placeholder="Enter your email" required />
+
+        <label for="password">Password:</label>
+        <div class="password-wrapper">
+          <input type="password" id="password" placeholder="Enter password" required />
+          <span id="togglePassword" class="toggle-btn">Show</span>
+        </div>
+        
+        <input type="hidden" id="referral" name="referral" />
+
+        <button type="submit" id="signupBtn">Sign Up</button>
+
+        <!-- Spinner -->
+        <div class="spinner" id="spinner"></div>
+
+        <!-- Animated feedback -->
+        <div class="feedback" id="feedback">
+          <div class="checkmark" id="checkmark"></div>
+          <div class="error-x" id="errorX"></div>
+        </div>
+      </form>
+
+      <p>Already have an account? <a href="login.html">Login here</a></p>
+      <div id="message"></div>
+    </div>
+  </div>
+
+  <script src="register.js"></script>
+  
+</body>
+</html>

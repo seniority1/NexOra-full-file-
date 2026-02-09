@@ -1,0 +1,244 @@
+/* Modern Reset & Font */
+body {
+  font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+  background-color: #020617; /* Very dark blue/black */
+  color: #f8fafc;
+  margin: 0;
+  padding: 10px; /* Reduced padding for mobile edges */
+}
+
+.container {
+  max-width: 800px;
+  margin: 20px auto; /* Reduced margin for mobile */
+  background-color: #0f172a; /* Slate dark background */
+  padding: 20px; /* Responsive padding */
+  border-radius: 16px;
+  box-shadow: 0 20px 25px -5px rgba(0, 0, 0, 0.5);
+  border: 1px solid #1e293b;
+  width: 95%; /* Prevents touching screen edges */
+  box-sizing: border-box;
+}
+
+header {
+  text-align: center;
+  margin-bottom: 25px;
+}
+
+h1 {
+  font-size: 1.8rem; /* Scaled down for mobile */
+  margin-bottom: 5px;
+  background: linear-gradient(to right, #a855f7, #6366f1);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+}
+
+.subtitle {
+  color: #94a3b8;
+  font-size: 0.85rem;
+}
+
+/* Auth & Token Box */
+.auth-box {
+  background: #1e293b;
+  padding: 15px;
+  border-radius: 12px;
+  margin-bottom: 30px;
+}
+
+.auth-box label {
+  display: block;
+  font-size: 0.8rem;
+  font-weight: 600;
+  color: #94a3b8;
+  margin-bottom: 8px;
+  text-transform: uppercase;
+}
+
+/* 🚀 FIXED: Stacks vertically on mobile, horizontally on desktop */
+.input-group {
+  display: flex;
+  flex-direction: column; 
+  gap: 10px;
+}
+
+@media (min-width: 600px) {
+  .input-group {
+    flex-direction: row;
+  }
+}
+
+.auth-box input {
+  width: 100%;
+  background: #0f172a;
+  border: 1px solid #334155;
+  color: white;
+  padding: 12px;
+  border-radius: 8px;
+  outline: none;
+  box-sizing: border-box;
+}
+
+.auth-box input:focus {
+  border-color: #22c55e;
+}
+
+.auth-box button {
+  width: 100%;
+  padding: 12px 20px;
+  background-color: #22c55e;
+  border: none;
+  color: white;
+  font-weight: 600;
+  border-radius: 8px;
+  cursor: pointer;
+  transition: opacity 0.2s;
+}
+
+@media (min-width: 600px) {
+  .auth-box button {
+    width: auto;
+  }
+}
+
+/* Notification Form */
+.notification-form {
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
+  background: #1e293b;
+  padding: 20px;
+  border-radius: 12px;
+  margin-bottom: 40px;
+}
+
+.form-group {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.form-group label {
+  font-weight: 600;
+  color: #cbd5e1;
+}
+
+.notification-form input,
+.notification-form textarea {
+  width: 100%;
+  padding: 12px;
+  background: #0f172a;
+  border: 1px solid #334155;
+  border-radius: 8px;
+  color: white;
+  font-size: 1rem;
+  outline: none;
+  transition: border-color 0.2s;
+  box-sizing: border-box;
+}
+
+.notification-form input:focus {
+  border-color: #6366f1;
+}
+
+/* 🚀 Link Input Specific Style */
+#linkInput {
+  border-color: #1e293b;
+  color: #22c55e; /* Green text for WhatsApp feel */
+}
+
+.notification-form textarea {
+  min-height: 100px;
+  resize: vertical;
+}
+
+.primary-btn {
+  width: 100%;
+  padding: 15px;
+  background: linear-gradient(to right, #7c3aed, #4f46e5);
+  color: white;
+  font-size: 1rem;
+  font-weight: bold;
+  border: none;
+  border-radius: 8px;
+  cursor: pointer;
+  transition: transform 0.1s, filter 0.2s;
+}
+
+.primary-btn:hover {
+  filter: brightness(1.1);
+}
+
+.primary-btn:active {
+  transform: scale(0.98);
+}
+
+/* Notifications List & History */
+.list-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 15px;
+}
+
+.notifications-list ul {
+  list-style: none;
+  padding: 0;
+}
+
+/* Individual List Item Style */
+.notifications-list li {
+  background-color: #1e293b;
+  margin-bottom: 12px;
+  padding: 15px;
+  border-left: 4px solid #a855f7;
+  border-radius: 8px;
+  animation: slideIn 0.3s ease-out;
+  word-wrap: break-word; /* Prevents text overflow on mobile */
+}
+
+.notif-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-start;
+    gap: 10px;
+}
+
+.notifications-list li strong {
+  display: block;
+  color: #a855f7;
+  font-size: 1rem;
+}
+
+/* 🗑️ Delete Button Style */
+.delete-btn {
+    flex-shrink: 0;
+    background-color: #ef4444;
+    color: white;
+    border: none;
+    padding: 6px 10px;
+    border-radius: 6px;
+    font-size: 0.7rem;
+    font-weight: 600;
+    cursor: pointer;
+}
+
+.notif-link-badge {
+    color: #22c55e;
+    font-size: 0.75rem;
+    font-weight: 600;
+    margin-top: 5px;
+    display: block;
+    word-break: break-all;
+}
+
+.notifications-list li small {
+  color: #64748b;
+  display: block;
+  margin-top: 12px;
+  font-size: 0.7rem;
+}
+
+@keyframes slideIn {
+  from { opacity: 0; transform: translateY(10px); }
+  to { opacity: 1; transform: translateY(0); }
+}

@@ -1,0 +1,179 @@
+/* ==== NexOra Public Theme ==== */
+body {
+  margin: 0;
+  font-family: "Poppins", sans-serif;
+  /* Deep Midnight Gradient with Cyan depth */
+  background: radial-gradient(circle at 50% 50%, #0d1117 0%, #050505 100%);
+  background-attachment: fixed;
+  color: #fff;
+  min-height: 100vh;
+  line-height: 1.6;
+}
+
+/* --- Top Navigation --- */
+.topnav {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 15px 30px;
+  background: rgba(0, 0, 0, 0.6);
+  backdrop-filter: blur(12px);
+  border-bottom: 1px solid rgba(0, 229, 255, 0.2);
+  position: sticky;
+  top: 0;
+  z-index: 1000;
+}
+
+.topnav .logo {
+  font-size: 1.5rem;
+  font-weight: 800;
+  letter-spacing: 1px;
+  color: #fff;
+}
+
+/* 📱 2x2 Grid Navigation for Mobile */
+.nav-links {
+  list-style: none;
+  display: grid;
+  grid-template-columns: repeat(2, auto);
+  gap: 10px 30px;
+  margin: 0;
+  padding: 0;
+}
+
+.nav-links li a {
+  text-decoration: none;
+  color: #bbb;
+  font-weight: 600;
+  font-size: 0.85rem;
+  text-transform: uppercase;
+  transition: 0.3s;
+}
+
+.nav-links li a.active,
+.nav-links li a:hover {
+  color: #00E5FF;
+  text-shadow: 0 0 10px rgba(0, 229, 255, 0.5);
+}
+
+/* --- Hero Section --- */
+.hero-section {
+  text-align: center;
+  padding: 80px 20px;
+}
+
+.hero-section h2 {
+  color: #00E5FF;
+  font-size: 2.5rem;
+  font-weight: 800;
+  margin-bottom: 15px;
+  text-transform: uppercase;
+}
+
+.hero-section p {
+  color: #aaa;
+  font-size: 1.1rem;
+  max-width: 800px;
+  margin: auto;
+}
+
+/* --- Feature & About Grid --- */
+.about-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+  gap: 25px;
+  padding: 20px;
+  max-width: 1200px;
+  margin: auto;
+}
+
+.about-card {
+  background: rgba(255, 255, 255, 0.03);
+  padding: 40px 25px;
+  border-radius: 20px;
+  text-align: center;
+  border: 1px solid rgba(0, 229, 255, 0.1);
+  transition: all 0.3s ease;
+}
+
+.about-card i {
+  font-size: 45px;
+  color: #00E5FF;
+  margin-bottom: 20px;
+}
+
+.about-card h3 {
+  color: #fff;
+  font-size: 1.4rem;
+  margin-bottom: 12px;
+}
+
+.about-card:hover {
+  transform: translateY(-10px);
+  background: rgba(0, 229, 255, 0.05);
+  border-color: #00E5FF;
+  box-shadow: 0 10px 30px rgba(0, 229, 255, 0.1);
+}
+
+/* --- Team Section --- */
+.team-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+  gap: 30px;
+  padding: 40px 20px;
+  max-width: 1100px;
+  margin: auto;
+}
+
+.team-card {
+  background: rgba(255, 255, 255, 0.02);
+  padding: 30px;
+  border-radius: 20px;
+  text-align: center;
+  border: 1px solid rgba(255, 255, 255, 0.05);
+  transition: 0.3s;
+}
+
+.team-card img {
+  width: 110px;
+  height: 110px;
+  object-fit: cover;
+  border-radius: 50%;
+  margin-bottom: 15px;
+  border: 2px solid #00E5FF;
+  padding: 3px;
+}
+
+.team-card h4 {
+  color: #00E5FF;
+  font-size: 1.1rem;
+  margin-bottom: 5px;
+}
+
+.team-card p {
+  color: #888;
+  font-size: 0.9rem;
+}
+
+.team-card:hover {
+  border-color: #00E5FF;
+  background: rgba(0, 229, 255, 0.02);
+}
+
+/* --- Desktop Nav Update --- */
+@media (min-width: 768px) {
+  .nav-links {
+    display: flex;
+    gap: 40px;
+  }
+}
+
+/* --- Footer --- */
+footer {
+  text-align: center;
+  padding: 40px;
+  background: rgba(0, 0, 0, 0.8);
+  border-top: 1px solid rgba(255, 255, 255, 0.05);
+  color: #666;
+  font-size: 0.9rem;
+}

@@ -1,0 +1,81 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  
+  <meta name="theme-color" content="#00E5FF">
+  <title>NexOra | Transactions</title>
+
+  <link rel="stylesheet" href="transaction.css" />
+  <link rel="icon" type="image/png" href="asset/fav.png" />
+</head>
+
+<body>
+
+<header class="topbar">
+    <div class="logo-container">
+        <img src="asset/logo.jpg" alt="NexOra Logo" class="nav-logo">
+        <h1 class="logo-text">
+            <span class="nex-part">Nex</span><span class="ora-part">Ora</span>
+        </h1>
+    </div>
+
+    <button id="menuBtn" class="menu-btn">☰</button>
+</header>
+
+
+<aside id="sidebar" class="sidebar">
+  <div class="sidebar-header">
+    <button id="closeBtn" class="close-btn">✖</button>
+  </div>
+  
+  <div class="menu-container"> 
+    <nav class="menu">
+      <a href="dashboard.html">🏠 Dashboard</a>
+      <a href="profile.html">👤 Profile</a>
+      <a href="buycoins.html">💎 Coins</a>
+      <a href="deployment.html">🚀 Deployments</a>
+      <a href="referral.html">🤝 Referrals</a>
+      <a href="transaction.html" class="active">📄 Transactions</a>
+      <a href="vcf.html">💾 VCF</a>
+      <a href="settings.html">⚙️ Settings</a>
+      <a href="login.html" class="logout">🚪 Logout</a>
+    </nav>
+  </div>
+</aside>
+
+<main class="content">
+
+  <h2>Your Transaction History</h2>
+
+  <div class="transaction-container">
+
+    <table>
+      <thead>
+        <tr>
+          <th>Amount</th>
+          <th>Type</th>
+          <th>Description</th>
+          <th>Date</th>
+        </tr>
+      </thead>
+
+      <tbody id="txTable">
+        <!-- Transactions load here -->
+      </tbody>
+    </table>
+
+  </div>
+
+</main>
+
+<!-- Footer -->
+  <footer sty>
+    <p>&copy; 2025 NexOra. All rights reserved.</p>
+  </footer>
+  
+
+<script src="transaction.js"></script>
+</body>
+</html>

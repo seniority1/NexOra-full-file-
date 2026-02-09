@@ -1,0 +1,116 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>NexOra | Multi-Deploy</title>
+  <meta name="theme-color" content="#00E5FF">
+
+  <link rel="stylesheet" href="deployment.css" />
+  <link rel="icon" type="image/png" href="asset/fav.png" />
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600&display=swap" rel="stylesheet">
+  
+  <link rel="manifest" href="/manifest.json">
+<meta name="theme-color" content="#00E5FF">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<link rel="apple-touch-icon" href="asset/logo.jpg">
+
+<script>
+  if ('serviceWorker' in navigator) {
+    window.addEventListener('load', () => {
+      navigator.serviceWorker.register('/sw.js')
+        .then(reg => console.log('NexOra Engine PWA: Active'))
+        .catch(err => console.error('PWA Registration Failed:', err));
+    });
+  }
+</script>
+
+</head>
+
+<body>
+  
+
+<header class="topbar">
+    <div class="logo-container">
+        <img src="asset/logo.jpg" alt="NexOra Logo" class="nav-logo">
+        <h1 class="logo-text">
+            <span class="nex-part">Nex</span><span class="ora-part">Ora</span>
+        </h1>
+    </div>
+    <button id="menuBtn" class="menu-btn">☰</button>
+</header>
+
+<aside id="sidebar" class="sidebar">
+  <div class="sidebar-header">
+    <button id="closeBtn" class="close-btn">✖</button>
+  </div>
+  
+  <div class="menu-container">
+    <nav class="menu">
+      <a href="dashboard.html">🏠 Dashboard</a>
+      <a href="profile.html">👤 Profile</a>
+      <a href="buycoins.html">💎 Coins</a>
+      <a href="#" class="active">🚀 Deployments</a>
+      <a href="referral.html">🤝 Referrals</a>
+      <a href="transaction.html">📜 Transactions</a>
+      <a href="vcf.html">💾 VCF</a>
+      <a href="settings.html">⚙️ Settings</a>
+      <a href="login.html" class="logout">🚪 Logout</a>
+    </nav>
+  </div>
+</aside>
+
+<main class="content">
+  <header class="deploy-header">
+    <div class="header-text">
+      <h2 class="title">🚀 Multi-Bot Manager</h2>
+      <p class="subtitle">Manage up to 5 WhatsApp instances simultaneously</p>
+    </div>
+    <div class="slot-badge">
+      Slots Used: <span id="activeSlots">0</span>/5
+    </div>
+  </header>
+
+  <div id="deploymentContainer" class="deployment-grid">
+    <div class="deploy-card empty-slot" onclick="openDeployModal()">
+      <div class="add-icon">+</div>
+      <span>Deploy New Bot</span>
+    </div>
+  </div>
+</main>
+
+<div id="deployModal" class="modal">
+  <div class="modal-content deploy-card">
+    <h3>Configure New Bot</h3>
+    <label>Owner Number</label>
+    <input type="text" id="ownerNumber" placeholder="2349012345678" />
+    
+    <label>Select Plan</label>
+    <select id="plan">
+      <option value="7">1 Week — 500 Coins</option>
+      <option value="14">2 Weeks — 1000 Coins</option>
+      <option value="21">3 Weeks — 1500 Coins</option>
+      <option value="30">1 Month — 2000 Coins</option>
+    </select>
+    
+    <button id="startBtn" class="action-btn start">🚀 Initialize Engine</button>
+    <button onclick="closeDeployModal()" class="action-btn cancel">Cancel</button>
+  </div>
+</div>
+
+  <footer class="dashboard-footer">
+    <div class="footer-content">
+      <p>&copy; 2025 NexOra. All rights reserved.</p>
+      <ul class="nav-links">
+        <li><a href="index.html">Home</a></li>
+        <li><a href="about.html">About</a></li>
+        <li><a href="services.html">Services</a></li>
+        <li><a href="contact.html">Contact</a></li>
+      </ul>
+    </div>
+  </footer>
+
+  <script src="https://cdn.socket.io/4.7.2/socket.io.min.js"></script>
+  <script src="deployment.js"></script>
+</body>

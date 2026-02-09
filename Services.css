@@ -1,0 +1,181 @@
+/* ==== NexOra Public Theme ==== */
+body {
+  margin: 0;
+  font-family: "Poppins", sans-serif;
+  /* Deep Midnight Radial Gradient */
+  background: radial-gradient(circle at 50% 50%, #0d1117 0%, #050505 100%);
+  background-attachment: fixed;
+  color: #fff;
+  min-height: 100vh;
+  overflow-x: hidden;
+}
+
+/* --- Top Navigation --- */
+.topnav {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 15px 30px;
+  background: rgba(0, 0, 0, 0.7);
+  backdrop-filter: blur(12px);
+  border-bottom: 1px solid rgba(0, 229, 255, 0.2);
+  position: sticky;
+  top: 0;
+  z-index: 1000;
+}
+
+.topnav .logo {
+  font-size: 1.5rem;
+  font-weight: 800;
+  letter-spacing: 1px;
+}
+
+/* 📱 Mobile First: 2x2 Grid Layout */
+.nav-links {
+  list-style: none;
+  display: grid;
+  grid-template-columns: repeat(2, auto);
+  gap: 10px 30px;
+  margin: 0;
+  padding: 0;
+  text-align: right;
+}
+
+.nav-links li a {
+  text-decoration: none;
+  color: #bbb;
+  font-weight: 600;
+  font-size: 0.85rem;
+  text-transform: uppercase;
+  transition: 0.3s;
+}
+
+.nav-links li a.active,
+.nav-links li a:hover {
+  color: #00E5FF;
+  text-shadow: 0 0 10px rgba(0, 229, 255, 0.5);
+}
+
+/* --- Hero Section --- */
+.hero-section {
+  text-align: center;
+  padding: 80px 20px;
+}
+
+.hero-section h2 {
+  color: #00E5FF;
+  font-size: 2.5rem;
+  font-weight: 800;
+  margin-bottom: 15px;
+  text-transform: uppercase;
+  letter-spacing: 2px;
+}
+
+.hero-section p {
+  color: #aaa;
+  margin-bottom: 35px;
+  font-size: 1.1rem;
+  max-width: 700px;
+  margin-left: auto;
+  margin-right: auto;
+}
+
+/* --- Buttons --- */
+.hero-buttons .cta-btn {
+  display: inline-block;
+  margin: 10px;
+  padding: 14px 30px;
+  border-radius: 8px;
+  font-weight: 700;
+  text-decoration: none;
+  text-transform: uppercase;
+  letter-spacing: 1px;
+  transition: 0.3s ease;
+}
+
+.hero-buttons .cta-btn.primary {
+  background: #00E5FF;
+  color: #000;
+  box-shadow: 0 0 15px rgba(0, 229, 255, 0.3);
+}
+
+.hero-buttons .cta-btn.primary:hover {
+  background: #fff;
+  transform: translateY(-3px);
+}
+
+.hero-buttons .cta-btn.secondary {
+  border: 1px solid #00E5FF;
+  color: #00E5FF;
+  background: rgba(0, 229, 255, 0.05);
+}
+
+.hero-buttons .cta-btn.secondary:hover {
+  background: rgba(0, 229, 255, 0.15);
+  transform: translateY(-3px);
+}
+
+/* --- Services Grid --- */
+.services-container {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+  gap: 30px;
+  padding: 20px;
+  max-width: 1200px;
+  margin: 0 auto 80px;
+}
+
+.service-card {
+  background: rgba(255, 255, 255, 0.03);
+  padding: 40px 25px;
+  border-radius: 20px;
+  border: 1px solid rgba(0, 229, 255, 0.1);
+  backdrop-filter: blur(10px);
+  transition: all 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+  text-align: center;
+}
+
+.service-card i {
+  font-size: 45px;
+  color: #00E5FF;
+  margin-bottom: 20px;
+  display: inline-block;
+}
+
+.service-card h3 {
+  color: #fff;
+  margin-bottom: 12px;
+  font-size: 1.3rem;
+  font-weight: 700;
+}
+
+.service-card p {
+  color: #888;
+  font-size: 0.95rem;
+  line-height: 1.6;
+}
+
+.service-card:hover {
+  transform: translateY(-12px);
+  border-color: #00E5FF;
+  background: rgba(0, 229, 255, 0.05);
+  box-shadow: 0 15px 40px rgba(0, 0, 0, 0.4);
+}
+
+/* 💻 Desktop Switch */
+@media (min-width: 768px) {
+  .nav-links {
+    display: flex;
+    gap: 40px;
+  }
+}
+
+/* --- Footer --- */
+footer {
+  text-align: center;
+  padding: 40px;
+  background: rgba(0, 0, 0, 0.9);
+  border-top: 1px solid rgba(255, 255, 255, 0.05);
+  color: #555;
+  font-size: 0.9rem;
+}

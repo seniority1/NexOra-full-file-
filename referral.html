@@ -1,0 +1,89 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <!-- Mobile Theme Color -->
+  <meta name="theme-color" content="#00E5FF">
+  
+  <title>NexOra | Referral Dashboard</title>
+
+  <link rel="stylesheet" href="referral.css" />
+  <link rel="icon" type="image/png" href="asset/fav.png" />
+</head>
+
+<body>
+
+<header class="topbar">
+    <div class="logo-container">
+        <img src="asset/logo.jpg" alt="NexOra Logo" class="nav-logo">
+        <h1 class="logo-text">
+            <span class="nex-part">Nex</span><span class="ora-part">Ora</span>
+        </h1>
+    </div>
+    <button id="menuBtn" class="menu-btn">☰</button>
+</header>
+
+<aside id="sidebar" class="sidebar">
+  <div class="sidebar-header">
+    <button id="closeBtn" class="close-btn">✖</button>
+  </div>
+  
+  <div class="menu-container"> 
+    <nav class="menu">
+      <a href="dashboard.html">🏠 Dashboard</a>
+      <a href="profile.html">👤 Profile</a>
+      <a href="buycoins.html">💎 Coins</a>
+      <a href="deployment.html">🚀 Deployments</a>
+      <a href="referral.html" class="active">🤝 Referrals</a>
+      <a href="transaction.html">📄 Transactions</a>
+      <a href="vcf.html">💾 VCF</a>
+      <a href="settings.html">⚙️ Settings</a>
+      <a href="login.html" class="logout">🚪 Logout</a>
+    </nav>
+  </div>
+</aside>
+
+<main class="content">
+
+  <h2>Your Referral Dashboard</h2>
+
+  <div class="referral-container">
+
+    <div class="referral-box">
+      <p>Your referral link</p>
+      <input type="text" id="refLink" readonly />
+      <button>Copy Link</button>
+    </div>
+
+    <div class="stats">
+      <div class="stat-card">
+        <h3>Coins Balance</h3>
+        <p id="coins">0</p>
+      </div>
+
+      <div class="stat-card">
+        <h3>Pending Coins</h3>
+        <p id="pending">0</p>
+      </div>
+    </div>
+
+    <h3>Referral Earnings</h3>
+    <table>
+      <thead>
+        <tr>
+          <th>Amount</th>
+          <th>Description</th>
+          <th>Date</th>
+        </tr>
+      </thead>
+      <tbody id="refTable"></tbody>
+    </table>
+
+  </div>
+
+</main>
+
+<script src="referral.js"></script>
+</body>
+</html>

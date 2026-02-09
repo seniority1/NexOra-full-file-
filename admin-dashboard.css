@@ -1,0 +1,103 @@
+/* admin-dashboard.css — NexOra God Mode Extensions */
+
+/* --- DASHBOARD STATS OVERRIDE --- */
+/* Matches the stat-card from your admin-users.css but optimized for the grid */
+.stats-row {
+    display: flex;
+    gap: 20px;
+    flex-wrap: wrap;
+    margin-bottom: 40px;
+}
+
+.stat-card {
+    flex: 1;
+    min-width: 250px;
+    background: var(--card-bg);
+    padding: 25px;
+    border-radius: 15px;
+    border-left: 4px solid var(--neon-green);
+    box-shadow: 0 4px 20px rgba(0,0,0,0.3);
+    transition: transform 0.3s ease, box-shadow 0.3s ease;
+}
+
+.stat-card:hover {
+    transform: translateY(-5px);
+    box-shadow: 0 8px 25px rgba(0, 255, 136, 0.1);
+}
+
+.stat-card p {
+    color: var(--text-dim);
+    margin: 0;
+    font-size: 13px;
+    text-transform: uppercase;
+    letter-spacing: 1px;
+}
+
+.stat-card h2 {
+    margin: 12px 0 0 0;
+    font-size: 36px;
+    color: var(--text-main);
+    font-weight: 800;
+}
+
+/* --- QUICK CONTROL PANEL GRID --- */
+.table-container.grid-actions {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+    gap: 20px;
+    padding: 30px;
+    background: var(--card-bg);
+}
+
+/* Button Reset for Dashboard Links */
+button.stat-card {
+    width: 100%;
+    background: rgba(255,255,255,0.03);
+    border: 1px solid #30363d;
+    border-left: 4px solid var(--neon-green);
+    cursor: pointer;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    padding: 30px 15px;
+}
+
+button.stat-card:hover {
+    background: rgba(0, 255, 136, 0.05);
+    border-color: var(--neon-green);
+}
+
+button.stat-card i {
+    margin-bottom: 15px;
+    filter: drop-shadow(0 0 8px currentColor);
+}
+
+/* --- SECTION HEADINGS --- */
+h3 {
+    color: var(--text-main);
+    font-size: 20px;
+    font-weight: 600;
+    border-left: 4px solid var(--neon-green);
+    padding-left: 15px;
+}
+
+/* --- LOGOUT SPECIFIC --- */
+.logout i {
+    color: var(--neon-red);
+}
+
+/* --- RESPONSIVENESS --- */
+@media (max-width: 768px) {
+    .stats-row {
+        flex-direction: column;
+    }
+    
+    .stat-card {
+        width: 100%;
+    }
+
+    header h1 {
+        font-size: 22px;
+    }
+}

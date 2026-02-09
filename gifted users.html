@@ -1,0 +1,104 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Admin | Gifted Users</title>
+  <link rel="stylesheet" href="admin-users.css">
+  <link rel="icon" type="image/png" href="asset/fav.png">
+  <meta name="theme-color" content="#a855f7">
+</head>
+<body>
+
+  <header class="topbar">
+    <h1 class="logo">NexOra</h1>
+    <button id="menuBtn" class="menu-btn">Menu</button>
+  </header>
+
+  <!-- DROPDOWN MENU -->
+  <div id="dropdown" class="dropdown">
+    <div class="dropdown-header">
+      <h3>Control Panel</h3>
+      <button class="close-menu">X</button>
+    </div>
+    <a href="admin-dashboard.html">Dashboard</a>
+    <a href="admin-users.html">Users</a>
+    <a href="admin-addcoins.html">Gift Coins</a>
+    <a href="admin-gifted.html" class="active">Gifted Users</a>
+    <a href="#" id="logout">Logout</a>
+  </div>
+
+  <main class="content">
+    <h2 style="color:#c084fc; text-align:center; margin:30px 0;">Gifted Users History</h2>
+
+    <div class="stats-box">
+      <h3>Total Gifts: <span id="totalGifts">0</span></h3>
+    </div>
+
+    <div class="table-container">
+      <table>
+        <thead>
+          <tr>
+            <th>Name</th>
+            <th>Email</th>
+            <th>Amount</th>
+            <th>Date / Time</th>
+          </tr>
+        </thead>
+        <tbody id="giftsTable">
+          <tr><td colspan="4" style="text-align:center; padding:40px;">Loading gifts...</td></tr>
+        </tbody>
+      </table>
+    </div>
+  </main>
+
+  <script>
+    const token = localStorage.getItem("adminToken");
+    if (!token) { location.href = "admin-login.html"; }
+
+    // Dropdown menu
+    const dropdown = document.getElementById("dropdown");
+    document.getElementById("menuBtn").onclick = () => dropdown.classList.add("open");
+    document.querySelector(".close-menu").onclick = () => dropdown.classList.remove("open");
+    document.getElementById("logout").onclick = () => { localStorage.clear(); location.href = "admin-login.html"; };
+    document.addEventListener("click", e => {
+      if (!dropdown.contains(e.target) && e.target.id !== "menuBtn") dropdown.classList.remove("open");
+    });
+
+    // Fetch & Display Gifted Users
+    fetch("https://nexora-backend-qhhc.onrender.com/api/admin/gifted", {
+      headers: { "Authorization": `Bearer ${token}` }
+    })
+    .then(r => r.json())
+    .then(data => {
+      console.log("Raw API response:", data); // ← Check this in console
+
+      // SAFETY FIRST – handle any response shape
+      const gifts = Array.isArray(data.gifts) ? data.gifts : 
+                   (data.success && Array.isArray(data.gifts) ? data.gifts : []);
+
+      document.getElementById("totalGifts").textContent = gifts.length;
+
+      const tbody = document.getElementById("giftsTable");
+      if (gifts.length === 0) {
+        tbody.innerHTML = `<tr><td colspan="4" style="text-align:center; padding:50px; color:#94a3b8;">No gifts recorded yet</td></tr>`;
+        return;
+      }
+
+      tbody.innerHTML = gifts.map(g => `
+        <tr>
+          <td><strong>${g.name || "—"}</strong></td>
+          <td>${g.email}</td>
+          <td style="color:#c084fc; font-weight:600;">+${g.amount} coins</td>
+          <td>${new Date(g.date).toLocaleString("en-GB")}</td>
+        </tr>
+      `).join("");
+    })
+    .catch(err => {
+      console.error(err);
+      document.getElementById("giftsTable").innerHTML = 
+        `<tr><td colspan="4" style="color:#ff4444; text-align:center;">Failed to load gifts</td></tr>`;
+    });
+  </script>
+</body>
+</html>

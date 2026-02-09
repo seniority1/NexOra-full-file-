@@ -1,0 +1,214 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>NexOra | Global Broadcast</title>
+    <link rel="stylesheet" href="admin-broadcast.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+    <style>
+        /* Specific Styles for Broadcast Container */
+        .broadcast-wrapper {
+            background: var(--card-bg);
+            padding: 40px;
+            border-radius: 20px;
+            max-width: 700px;
+            margin: 40px auto;
+            border: 1px solid var(--border);
+            text-align: center;
+            box-shadow: 0 10px 40px rgba(0, 0, 0, 0.4);
+        }
+
+        .broadcast-input, .broadcast-textarea {
+            width: 100%;
+            padding: 16px;
+            margin: 12px 0;
+            border-radius: 12px;
+            font-size: 16px;
+            border: 1px solid var(--border);
+            background: var(--bg-dark);
+            color: white;
+            outline: none;
+            transition: border-color 0.3s;
+        }
+
+        .broadcast-input:focus, .broadcast-textarea:focus {
+            border-color: var(--neon-green);
+        }
+
+        .broadcast-textarea { height: 160px; resize: none; }
+
+        .send-btn {
+            width: 100%;
+            padding: 18px;
+            margin-top: 20px;
+            border-radius: 12px;
+            font-size: 16px;
+            font-weight: bold;
+            cursor: pointer;
+            border: none;
+            background: rgba(0, 255, 136, 0.1);
+            color: var(--neon-green);
+            border: 1px solid var(--neon-green);
+            transition: 0.3s;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 10px;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+        }
+
+        .send-btn:hover {
+            background: var(--neon-green);
+            color: black;
+            box-shadow: 0 0 25px rgba(0, 255, 136, 0.4);
+        }
+
+        .result-box {
+            margin-top: 25px;
+            padding: 15px;
+            border-radius: 12px;
+            font-weight: bold;
+            display: none;
+        }
+
+        .close-sidebar {
+            display: none;
+            background: none;
+            border: none;
+            color: var(--neon-red);
+            font-size: 24px;
+            position: absolute;
+            top: 20px;
+            right: 20px;
+            cursor: pointer;
+            z-index: 1001;
+        }
+
+        @media (max-width: 768px) {
+            .close-sidebar { display: block; }
+        }
+    </style>
+</head>
+<body>
+    <div class="dashboard-container">
+        <nav class="sidebar" id="sidebar">
+            <button id="closeSidebar" class="close-sidebar">
+                <i class="fas fa-times"></i>
+            </button>
+            <div class="logo">NexOra <span>Admin</span></div>
+            <ul class="nav-links">
+                <li><a href="admin-dashboard.html"><i class="fas fa-chart-line"></i> Dashboard</a></li>
+                <li><a href="admin-bots.html"><i class="fas fa-robot"></i> Manage Bots</a></li>
+                <li><a href="admin-users.html"><i class="fas fa-users"></i> Users</a></li>
+                <li><a href="addcoins.html"><i class="fas fa-coins"></i> Add Coins</a></li>
+                <li><a href="admin-gifted.html"><i class="fas fa-gift"></i> Gift Logs</a></li>
+                <li><a href="admin-ban-unban.html"><i class="fas fa-user-slash"></i> Ban / Unban</a></li>
+                <li><a href="device.html"><i class="fas fa-mobile-alt"></i> Devices</a></li>
+                <li class="active"><a href="admin-broadcast.html"><i class="fas fa-broadcast-tower"></i> Broadcast</a></li>
+                <li><a href="admin-security.html"><i class="fas fa-shield-alt"></i> Security Logs</a></li>
+                <li><a href="#" class="logout" id="logoutBtn"><i class="fas fa-sign-out-alt"></i> Logout</a></li>
+            </ul>
+        </nav>
+
+        <main class="content">
+            <header>
+                <button id="menuBtn" class="menu-btn"><i class="fas fa-bars"></i></button>
+                <h1>System Broadcast</h1>
+                <div style="color: var(--text-dim); font-size: 14px;">
+                    <i class="fas fa-satellite-dish" style="color: var(--neon-green);"></i> Global Alert System
+                </div>
+            </header>
+
+            <div class="broadcast-wrapper">
+                <i class="fas fa-bullhorn" style="font-size: 40px; color: var(--neon-green); margin-bottom: 20px;"></i>
+                <h3 style="color: white; margin-bottom: 10px;">Send Global Message</h3>
+                <p style="color: var(--text-dim); margin-bottom: 25px; font-size: 14px;">This message will be sent to every registered NexOra engine user.</p>
+                
+                <input type="text" id="title" class="broadcast-input" placeholder="Alert Title (e.g. Server Maintenance)" required />
+                <textarea id="message" class="broadcast-textarea" placeholder="Detailed message content..."></textarea>
+
+                <button class="send-btn" id="sendBtn">
+                    <i class="fas fa-paper-plane"></i> DISPATCH TO ALL USERS
+                </button>
+
+                <div id="resultBox" class="result-box"></div>
+            </div>
+        </main>
+    </div>
+
+    <script>
+        const token = localStorage.getItem("adminToken");
+        if (!token) location.href = "admin-login.html";
+
+        // Sidebar Logic
+        const sidebar = document.getElementById("sidebar");
+        const menuBtn = document.getElementById("menuBtn");
+        const closeSidebar = document.getElementById("closeSidebar");
+
+        menuBtn.onclick = (e) => { e.stopPropagation(); sidebar.classList.add("open"); };
+        closeSidebar.onclick = () => sidebar.classList.remove("open");
+        
+        document.addEventListener("click", (e) => {
+            if (sidebar.classList.contains("open") && !sidebar.contains(e.target) && e.target !== menuBtn) {
+                sidebar.classList.remove("open");
+            }
+        });
+
+        document.getElementById("logoutBtn").onclick = () => { 
+            if(confirm("Logout from NexOra Admin?")) {
+                localStorage.clear(); 
+                location.href = "admin-login.html"; 
+            }
+        };
+
+        const resultBox = document.getElementById("resultBox");
+
+        function showResult(msg, isError = false) {
+            resultBox.style.display = "block";
+            resultBox.style.background = isError ? "rgba(255, 68, 68, 0.1)" : "rgba(0, 255, 136, 0.1)";
+            resultBox.style.color = isError ? "var(--neon-red)" : "var(--neon-green)";
+            resultBox.style.border = `1px solid ${isError ? "var(--neon-red)" : "var(--neon-green)"}`;
+            resultBox.innerHTML = (isError ? `<i class="fas fa-times-circle"></i> ` : `<i class="fas fa-check-circle"></i> `) + msg;
+        }
+
+        // SEND BROADCAST
+        document.getElementById("sendBtn").onclick = async () => {
+            const title = document.getElementById("title").value.trim();
+            const message = document.getElementById("message").value.trim();
+            const sendBtn = document.getElementById("sendBtn");
+
+            if (!title || !message) return showResult("Please provide both a title and message.", true);
+
+            try {
+                sendBtn.disabled = true;
+                sendBtn.innerHTML = `<i class="fas fa-spinner fa-spin"></i> DISPATCHING...`;
+
+                const res = await fetch("https://nexora-backend-qhhc.onrender.com/api/admin/broadcast", {
+                    method: "POST",
+                    headers: {
+                        "Content-Type": "application/json",
+                        "Authorization": `Bearer ${token}`
+                    },
+                    body: JSON.stringify({ title, message })
+                });
+
+                const data = await res.json();
+                if (data.success) {
+                    showResult("Broadcast successfully transmitted to all users.");
+                    document.getElementById("title").value = "";
+                    document.getElementById("message").value = "";
+                } else {
+                    showResult(data.message, true);
+                }
+            } catch (err) {
+                showResult("Failed to reach transmission server.", true);
+            } finally {
+                sendBtn.disabled = false;
+                sendBtn.innerHTML = `<i class="fas fa-paper-plane"></i> DISPATCH TO ALL USERS`;
+            }
+        };
+    </script>
+</body>
+</html>
